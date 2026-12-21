@@ -1,6 +1,8 @@
 import { NOTES } from "@/lib/notes";
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",

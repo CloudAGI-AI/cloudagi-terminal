@@ -1,14 +1,11 @@
 import type { NextConfig } from "next";
 
-// The old token-marketplace pages are gone; send their old addresses home.
-const retired = ["/marketplace", "/sell", "/dashboard", "/session/:id*", "/status.html"];
-
+// A fully static site: `next build` writes plain HTML to out/, which Vercel serves as static files.
+// Redirects for the retired marketplace pages live in the root vercel.json.
 const nextConfig: NextConfig = {
+  output: "export",
   reactStrictMode: true,
   poweredByHeader: false,
-  async redirects() {
-    return retired.map((source) => ({ source, destination: "/", permanent: false }));
-  },
 };
 
 export default nextConfig;

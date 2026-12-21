@@ -1,7 +1,35 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "installCommand": "bun install --frozen-lockfile && bun run --cwd packages/shared build",
+  "framework": null,
+  "installCommand": "bun install",
   "buildCommand": "bun run --cwd apps/web build",
-  "outputDirectory": "apps/web/.next"
+  "outputDirectory": "apps/web/out",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/marketplace",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sell",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/session/:id*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/status.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

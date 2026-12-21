@@ -2,7 +2,7 @@
 
 The CloudAGI company site: Next.js (App Router), fully static, no client JavaScript of its own.
 
-- `bun run dev` / `bun run build` / `bun run start`
+- `bun run dev` / `bun run build` (static export to `out/`) / `bun run start` (serves `out/` like Vercel does)
 - `bun run test`: the claim checks (see below). Run it after `bun run build` so the built pages are checked too.
 - `bun run lighthouse [url]`: mobile Lighthouse on every page of a running build.
 

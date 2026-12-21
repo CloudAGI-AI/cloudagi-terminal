@@ -3,9 +3,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { NOTES, plain } from "../src/lib/notes";
 
-// Checks the output of `next build`. Skipped when there is no build.
+// Checks the static export that `next build` writes to out/. Skipped when there is no build.
 const root = path.resolve(import.meta.dirname, "..");
-const app = path.join(root, ".next/server/app");
+const app = path.join(root, "out");
 const numbers = (s: string): string[] => s.match(/\d+(?:[.,]\d+)*/g) ?? [];
 const factNumbers = new Set(numbers(readFileSync(path.join(root, "content/facts.md"), "utf8")));
 // Note numbers used in link labels ("Note 01") are labels, not claims.
