@@ -3,7 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { NOTES, plain } from "../src/lib/notes";
 
-// Checks the static export that `next build` writes to out/. Skipped when there is no build.
+// Checks the static export that `next build` writes to out/. Skipped when there is no build,
+// unless REQUIRE_BUILD=1 (the Vercel build sets it, so a deploy cannot skip these checks).
 const root = path.resolve(import.meta.dirname, "..");
 const app = path.join(root, "out");
 const numbers = (s: string): string[] => s.match(/\d+(?:[.,]\d+)*/g) ?? [];
@@ -32,7 +33,7 @@ function sourceNote(file: string): string {
   return plain(m?.[1] ?? "");
 }
 
-describe.skipIf(!existsSync(app))("built pages", () => {
+describe.skipIf(!existsSync(app) && process.env.REQUIRE_BUILD !== "1")("built pages", () => {
   it.each(["index.html", "work.html", "join.html", "contact.html"])(
     "%s shows only numbers that appear in content/facts.md",
     (file) => {

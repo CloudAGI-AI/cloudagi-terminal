@@ -24,9 +24,13 @@ Bun.serve({
     const found = resolve(new URL(req.url).pathname);
     const file = Bun.file(found ?? path.join(root, "404.html"));
     const headers = { "content-type": file.type };
-    if (found?.includes("/_next/static/")) headers["cache-control"] = "public, max-age=31536000, immutable";
+    if (found?.includes("/_next/static/"))
+      headers["cache-control"] = "public, max-age=31536000, immutable";
     let body = file;
-    if (/text|javascript|json|svg|xml/.test(file.type) && (req.headers.get("accept-encoding") ?? "").includes("gzip")) {
+    if (
+      /text|javascript|json|svg|xml/.test(file.type) &&
+      (req.headers.get("accept-encoding") ?? "").includes("gzip")
+    ) {
       body = Bun.gzipSync(new Uint8Array(await file.arrayBuffer()));
       headers["content-encoding"] = "gzip";
     }

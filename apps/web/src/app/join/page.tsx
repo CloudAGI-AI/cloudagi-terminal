@@ -1,11 +1,10 @@
 import { Todo } from "@/components/todo";
-import { join } from "@/content/site";
+import { join, meta } from "@/content/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Work with us",
-  description:
-    "For students and builders: multi-agent orchestration, LeSearch Mesh and shrimp farm tech at CloudAGI.",
+  description: meta.join.text,
   alternates: { canonical: "/join" },
 };
 

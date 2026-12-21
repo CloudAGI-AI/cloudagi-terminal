@@ -9,7 +9,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "CloudAGI: AI work, priced per finished unit", template: "%s | CloudAGI" },
+  title: { default: site.title.text, template: "%s | CloudAGI" },
   description: site.description.text,
   openGraph: { siteName: "CloudAGI", type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image" },

@@ -12,6 +12,7 @@ export type LinkOut = { label: string; href: string };
 
 export const site = {
   name: "CloudAGI",
+  title: c("CloudAGI: AI work, priced per finished unit", "model-pricing"),
   url: "https://cloudagi.ai",
   description: c(
     "CloudAGI is an AI consulting and services company based in India. Agents plan, build, review and verify the work; people decide; you pay per finished unit of work.",
@@ -35,7 +36,7 @@ export const home = {
     ),
   ],
   lineIntro: c(
-    "Every unit of work goes down the same line. Agents do most of it; a person decides where judgment is needed, and we say where that is.",
+    "This is the line our work goes down. Agents plan, build, review and verify; a person decides where judgment is needed, and we say where.",
     "how-split",
     "model-loop",
   ),
@@ -52,7 +53,7 @@ export const home = {
     },
     {
       name: "Build",
-      who: "Agents, cheapest first",
+      who: "Agents",
       person: false,
       what: c(
         "Cheaper models do the reading and routine work; hard problems go to a stronger model.",
@@ -90,7 +91,7 @@ export const home = {
     },
   ] satisfies Step[],
   lineSite: c(
-    "This site came down the same line: agents built and checked it, and it reaches production only after a person approves the preview.",
+    "This site was built by agents, and it reaches production only after a person says yes to the preview.",
     "how-site",
   ),
   terms: [
@@ -100,28 +101,22 @@ export const home = {
       "model-outcomes",
     ),
     c(
-      "Consistent output is what we sell: we track variance, throughput and cycle time, and publish our error rates and limits.",
+      "Variance, throughput and cycle time are what we sell; consistent output matters more than speed. We publish our error rates and limits.",
       "model-variance",
       "model-publish",
     ),
-    c(
-      "Every engagement starts as a small pilot with a fixed cap, and we run only a few at a time.",
-      "model-pilots",
-      "model-few",
-    ),
+    c("We start with small, capped pilots, and run few at a time.", "model-pilots", "model-few"),
   ],
   pilot: [
     c(
-      "We agree on the unit of work and the check that decides when one is finished, before any work starts.",
+      "Before work starts, we fix how a finished unit will be judged: a test, a benchmark, a held-out set or another model’s review.",
       "how-judge",
-      "model-pricing",
     ),
-    c("We run a small pilot with a fixed cap.", "model-pilots"),
-    c("We report the numbers reached against the target, misses included.", "how-judge"),
-    c("You decide whether to go on.", "how-split"),
+    c("We start with a small, capped pilot.", "model-pilots"),
+    c("We report the number reached against the target, also when it falls short.", "how-judge"),
   ],
   proofIntro: c(
-    "We test claims on our own desk, publish the exact numbers and show what broke along the way.",
+    "We test agent claims on our own desk, publish the exact numbers, and show what broke along the way.",
     "notes-intro",
     "model-publish",
   ),
@@ -131,7 +126,7 @@ export const home = {
       title: "Harness adapters, tested on our own desk",
       figure: c("27/28 vs 26/28 passed", "n01-figures"),
       summary: c(
-        "We tested a published 14 MB LoRA harness adapter on a local 4-bit 35B model across 14 of our own task templates. Same pass rate, about 16% fewer output tokens, not yet statistically certain.",
+        "We tested a published 14 MB LoRA harness adapter on a local 4-bit 35B model across 14 of our own task templates: close pass rates and about 16% fewer output tokens, not yet statistically certain.",
         "n01-summary",
       ),
     },
@@ -140,7 +135,7 @@ export const home = {
       title: "A ladder for agent work: cheap model first, proof before promotion",
       figure: c("51 s / 228 tokens first live fix", "n02-figures"),
       summary: c(
-        "Route each task to a free local model first, let an untouchable sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions.",
+        "Route each task to a free local model first, let a sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions.",
         "n02-summary",
       ),
     },
@@ -191,10 +186,12 @@ export type Product = {
 };
 
 export const work = {
-  intro: c(
-    "Work done through CloudAGI today. Each product is described here only from its own public site.",
-    "work-list",
+  notes: c(
+    "We publish our measurements as notes, with the exact numbers and what broke along the way.",
+    "notes-intro",
+    "model-publish",
   ),
+  intro: c("Work done through CloudAGI today.", "work-list"),
   products: [
     {
       name: "AquaLekka",
@@ -247,7 +244,7 @@ export const work = {
       anchor: "lesearch",
       line: c("See your machine on your watch, and drive it.", "ls-what"),
       by: c(
-        "Built by LeSearch AI, its own US company, registered through Stripe Atlas.",
+        "An app from LeSearch AI, its own US company, registered through Stripe Atlas.",
         "ls-company",
       ),
       points: [
@@ -271,8 +268,9 @@ export type Track = { name: string; anchor: string; what: Claim[]; links: LinkOu
 
 export const join = {
   intro: c(
-    "Students and builders write to us wanting to work on multi-agent orchestration, LeSearch AI and shrimp farm tech. This is what each involves today.",
+    "Students and builders write to us wanting to work on multi-agent orchestration, LeSearch AI and shrimp farm tech. Here is what we have built and published on each.",
     "students-topics",
+    "work-list",
   ),
   tracks: [
     {
@@ -280,11 +278,16 @@ export const join = {
       anchor: "orchestration",
       what: [
         c(
-          "How agents split work, check it and pass on what fails. Our ladder routes each task to a free local model first, lets an untouchable sandboxed check decide, and escalates only failures; two independent model reviews broke our first two versions.",
+          "A lead agent plans and splits the work; cheaper models do the reading and routine work; hard problems go to a stronger model.",
+          "how-ladder",
+        ),
+        c(
+          "Our ladder note routes each task to a free local model first, lets a sandboxed check decide, and escalates only failures; two independent model reviews broke our first two versions.",
           "n02-summary",
         ),
         c(
-          "We also test published claims on our own desk, such as a harness adapter for a local model.",
+          "We also test published agent claims on our own desk, such as a harness adapter for a local model.",
+          "notes-intro",
           "n01-summary",
         ),
       ],
@@ -323,7 +326,8 @@ export const join = {
           "aq-where",
         ),
         c(
-          "The speech side is measured: our note tested six open speech models on 200 FLEURS Telugu clips and 60 synthetic farm sentences.",
+          "Our Telugu speech note, written because we build a voice assistant for Telugu-speaking fish and shrimp farmers, tested six open speech models on 200 FLEURS Telugu clips and 60 synthetic farm sentences.",
+          "n03-why",
           "n03-summary",
         ),
       ],
@@ -339,7 +343,21 @@ export const join = {
   ),
 };
 
+export const meta = {
+  work: c(
+    "AquaLekka, nl2shell and LeSearch Mesh: work done through CloudAGI today.",
+    "work-list",
+    "ls-company",
+  ),
+  join: c(
+    "What students and builders would work on with CloudAGI: multi-agent orchestration, LeSearch Mesh and shrimp farm tech.",
+    "students-topics",
+    "ls-company",
+  ),
+  contact: c("Start a small, capped pilot with CloudAGI.", "model-pilots"),
+};
+
 export const contact = {
   based: c("CloudAGI is based in India.", "company-what"),
-  pilot: c("Every engagement starts as a small pilot with a fixed cap.", "model-pilots"),
+  pilot: c("We start with small, capped pilots.", "model-pilots"),
 };

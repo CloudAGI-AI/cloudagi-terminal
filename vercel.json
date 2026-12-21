@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "bun install",
-  "buildCommand": "bun run --cwd apps/web build",
+  "buildCommand": "bun run --cwd apps/web build && REQUIRE_BUILD=1 bun run --cwd apps/web test",
   "outputDirectory": "apps/web/out",
   "cleanUrls": true,
   "redirects": [

@@ -9,7 +9,11 @@ export const NOTES: readonly NoteMeta[] = [
   { slug: "telugu-asr", file: "03-telugu-asr.html", number: "03" },
 ];
 
-export const NOTES_DIR = path.join(process.cwd(), "content", "notes");
+// SITE_ROOT lets tests run from the repo root; next build runs in apps/web.
+export const NOTES_DIR = path.join(process.env.SITE_ROOT ?? process.cwd(), "content", "notes");
+
+// Notes are our own static pages; refuse anything that would run code if one ever slipped in.
+const UNSAFE = /<script|<iframe|<object|<embed|\son[a-z]+\s*=|javascript:/i;
 
 const LINKS: Record<string, string> = {
   "index.html": "/notes",
@@ -49,8 +53,11 @@ export function readNote(file: string): NotePage {
     /href="([^"]+)"/g,
     (all, href: string) => (LINKS[href] ? `href="${LINKS[href]}"` : all),
   );
+  if (UNSAFE.test(body) || UNSAFE.test(css)) throw new Error(`${file} contains script-like markup`);
   const summary = html.match(/class="summary"[^>]*>\s*<p>([\s\S]*?)<\/p>/);
   const description = summary?.[1] ? plain(summary[1]) : title;
-  // The note's own rules apply only inside .note; its :root, header and body rules match nothing there.
-  return { title, description, css: `@scope (.note) {\n${css}\n}`, body };
+  // The note's rules apply only inside .note. Its :root variables (including chart colours) are
+  // declared on .note itself via :scope; its html, body and header rules match nothing there.
+  const scoped = css.replace(/:root/g, ":scope");
+  return { title, description, css: `@scope (.note) {\n${scoped}\n}`, body };
 }

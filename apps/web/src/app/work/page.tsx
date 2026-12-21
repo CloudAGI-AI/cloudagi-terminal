@@ -1,10 +1,10 @@
-import { work } from "@/content/site";
+import { meta, work } from "@/content/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "AquaLekka, nl2shell and LeSearch Mesh: work done through CloudAGI today.",
+  description: meta.work.text,
   alternates: { canonical: "/work" },
 };
 
@@ -37,9 +37,7 @@ export default function Work() {
       ))}
       <section className="block band">
         <h2>Research notes</h2>
-        <p className="prose">
-          We publish our measurements as notes, with the exact numbers and what broke.
-        </p>
+        <p className="prose">{work.notes.text}</p>
         <p>
           <Link href="/notes">Read the notes</Link>
         </p>

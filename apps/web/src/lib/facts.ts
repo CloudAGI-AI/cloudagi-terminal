@@ -4,7 +4,7 @@ import path from "node:path";
 export type Fact = { id: string; text: string; source: string; section: string };
 export type Source = { key: string; text: string };
 
-export const FACTS_FILE = path.join(process.cwd(), "content", "facts.md");
+export const FACTS_FILE = path.join(process.env.SITE_ROOT ?? process.cwd(), "content", "facts.md");
 
 /** Parse content/facts.md: "## Section", then "- **id**: text" with an indented "Source: ..." line. */
 export function parseFacts(md: string): { intro: string[]; sources: Source[]; facts: Fact[] } {

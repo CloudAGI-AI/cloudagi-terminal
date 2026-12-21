@@ -1,11 +1,11 @@
 import { Todo } from "@/components/todo";
-import { contact } from "@/content/site";
+import { contact, meta } from "@/content/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a small, capped pilot with CloudAGI.",
+  description: meta.contact.text,
   alternates: { canonical: "/contact" },
 };
 

@@ -1,6 +1,6 @@
 # Facts behind this site
 
-Every claim on cloudagi.ai cites one of the lines below. If a claim is not backed here, it does not go on the site.
+Every claim in the site's own pages cites one of the lines below, and a test checks each claim's numbers against the facts it cites. The notes under /notes are published as written; each note's figures trace to its own fact sheet (content/notes/sheets in the site's source).
 Quotes from product sites were taken on 21 December 2026; follow the source link to check them.
 
 ## Sources
@@ -109,6 +109,8 @@ Quotes from product sites were taken on 21 December 2026; follow the source link
 - **n02-summary**: "Route each task to a free local model first, let an untouchable sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions."
   Source: notes
 - **n02-figures**: "3 rungs", "51 s / 228 tokens first live fix", "21 unit + 104 integration tests".
+  Source: notes
+- **n03-why**: "We build a voice assistant for Telugu-speaking fish and shrimp farmers."
   Source: notes
 - **n03-summary**: "Six open speech models tested on 200 FLEURS Telugu clips and 60 synthetic farm sentences. A phone-sized 120M model leads at 18.2% WER (12.3% lexical), while Whisper-Vaani leads on farm amounts."
   Source: notes
