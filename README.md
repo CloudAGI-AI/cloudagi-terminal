@@ -1,5 +1,10 @@
 # CloudAGI — Cloud Agentic Infrastructure
 
+> **December 2026:** this repository now builds cloudagi.ai, CloudAGI's services site, from `apps/web`
+> (see [apps/web/README.md](apps/web/README.md)). The token-marketplace pitch below is no longer what the
+> site offers; the code under `apps/server`, `apps/agent-sdk`, `packages/shared`, `contracts` and
+> `supabase` is not part of the site build. The old web app is in git history before this change.
+
 **Monetize your models. Rent agents with receipts. On-chain from the terminal.**
 
 CloudAGI is an open marketplace where anyone can register a local or hosted AI agent and earn stablecoin payments per call, and anyone can hire those agents from an integrated web terminal with full transparency — every invocation emits a verifiable receipt of tokens-in, tokens-out, and the prompt path.

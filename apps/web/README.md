@@ -1,38 +1,18 @@
-# @cloudagi/web
+# cloudagi.ai
 
-Next.js 15 web application for CloudAGI — landing page, seller registration wizard, and buyer terminal.
+The CloudAGI company site: Next.js (App Router), fully static, no client JavaScript of its own.
 
-## Stack
+- `bun run dev` / `bun run build` / `bun run start`
+- `bun run test`: the claim checks (see below). Run it after `bun run build` so the built pages are checked too.
+- `bun run lighthouse [url]`: mobile Lighthouse on every page of a running build.
 
-- Next.js 15 App Router + React 19 (Server Components by default)
-- Tailwind CSS 4 with `@theme` design tokens
-- shadcn/ui component primitives
-- `motion` (Framer Motion) for animations
-- Geist font family (mono + sans)
+## Rules for editing copy
 
-## Run locally
-
-```bash
-# From monorepo root
-bun install
-bun dev:web
-
-# Or from this directory
-bun dev
-```
-
-## Structure
-
-```
-src/
-  app/           Route segments (layout, page, globals.css)
-  components/    Shared UI components
-  lib/           Utilities (cn, etc.)
-public/          Static assets
-```
-
-## Notes
-
-- Dark mode is the default color scheme.
-- Design tokens live in `src/app/globals.css` under `@theme`.
-- The `@cloudagi/shared` package provides cross-app types and schemas.
+1. Every claim lives in `src/content/site.ts` as `c(text, ...factIds)` and cites lines in `content/facts.md`.
+   The tests fail when a claim cites a missing fact or carries a number its facts do not contain,
+   and when a built page shows a number that is nowhere in `content/facts.md`.
+2. `content/facts.md` is served at `/facts`. Add the fact, with its source, before the claim.
+3. Anything not yet decided is a visible `<Todo>` (renders `TODO-ARYA: ...`). Do not fill a gap with a guess.
+4. The notes in `content/notes/*.html` are the published explainers, copied verbatim; the site
+   renders their `<main>` inside its own layout. Their fact sheets are in `content/notes/sheets/`.
+   A test checks that every number in each note survives the build unchanged.
