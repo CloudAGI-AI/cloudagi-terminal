@@ -178,7 +178,7 @@
       <a class="card" href="01-harness-adapters.html">
         <div class="card-num">Note 01 · Local Models</div>
         <h2>Harness adapters, tested on our own desk</h2>
-        <p>We tested a published 14 MB LoRA harness adapter on a local 4-bit 35B model across 14 of our own task templates. Same pass rate, about 16% fewer output tokens, not yet statistically certain.</p>
+        <p>We tested a published 14 MB LoRA harness adapter on a local 4-bit 35B model across 14 of our own task templates. Close pass rates, about 16% fewer output tokens, not yet statistically certain.</p>
         <div class="pills">
           <span class="pill">27/28 vs 26/28 passed</span>
           <span class="pill">0.84× output tokens</span>
@@ -189,7 +189,7 @@
       <a class="card" href="02-agent-ladder.html">
         <div class="card-num">Note 02 · Agent Routing</div>
         <h2>A ladder for agent work: cheap model first, proof before promotion</h2>
-        <p>Route each task to a free local model first, let an untouchable sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions.</p>
+        <p>Route each task to a free local model first, let an independently run, sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions.</p>
         <div class="pills">
           <span class="pill">3 rungs</span>
           <span class="pill">51 s / 228 tokens first live fix</span>

@@ -3,7 +3,7 @@
 Audience: teams paying for frontier coding agents who want to cut the bill without trusting a weaker model blindly. Every number below is final; copy exactly, add none.
 
 ## One-line summary
-Give each task to the cheapest agent first, let a check that the agent cannot touch decide, and pass only failures up to a stronger agent. Building the check was the hard part: two independent reviews broke our first two versions.
+Give each task to the cheapest agent first, let a check that the agent does not run decide, and pass only failures up to a stronger agent. Building the check was the hard part: two independent reviews broke our first two versions.
 
 ## The idea
 - Three rungs: a local open model on our own machine (free per task), then a mid-priced cloud agent, then the strongest one.

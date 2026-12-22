@@ -51,7 +51,7 @@ So 5.9 of the 18.2 points are writing conventions. With those forgiven, the erro
 
 ## Our target and where we are
 - Target: under 10% lexical WER on FLEURS and under 8% on real farm recordings, in a model a phone browser can hold.
-- Today: 12.3%. Reaching 10% means removing about 22% of the real errors.
+- Today: 12.3%. Reaching 10% means removing about 22% of the 10.4 points of real mishearing.
 - Done: a fine-tuning pipeline that passes an end-to-end smoke test (train, stop, resume, export, quantise, score). Not done: the first real training run.
 
 ## Takeaways for a team

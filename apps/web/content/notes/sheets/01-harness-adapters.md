@@ -3,7 +3,7 @@
 Audience: engineering leads and founders deciding whether a local open model can do real agent work. Tone: plain, measured, first person plural. Every number below is final; copy exactly, add none.
 
 ## One-line summary
-A coding model can be trained to fit the exact tool loop it runs in. We tested a published adapter on our own tasks: same pass rate, about 16% fewer output tokens, and not yet statistically certain.
+A coding model can be trained to fit the exact tool loop it runs in. We tested a published adapter on our own tasks: close pass rates, about 16% fewer output tokens, and not yet statistically certain.
 
 ## The idea (source: Hugging Face blog "harness adapters", huggingface.co/blog/harness-hub/harness-adapters, and the TRL AsyncGRPO docs)
 - A "harness" is the loop around a model: the prompt, the tools (read, edit, shell), and the rules for when to stop. The same model behaves differently in different harnesses.

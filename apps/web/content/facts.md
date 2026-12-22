@@ -102,11 +102,11 @@ Quotes from product sites were taken on 21 December 2026; follow the source link
 
 - **notes-intro**: "We test agent claims on our own desk, publish the exact numbers, and show what broke along the way."
   Source: notes
-- **n01-summary**: "We tested a published 14 MB LoRA harness adapter on a local 4-bit 35B model across 14 of our own task templates. Same pass rate, about 16% fewer output tokens, not yet statistically certain."
+- **n01-summary**: "We tested a published 14 MB LoRA harness adapter on a local 4-bit 35B model across 14 of our own task templates. Close pass rates, about 16% fewer output tokens, not yet statistically certain."
   Source: notes
 - **n01-figures**: "27/28 vs 26/28 passed", "0.84× output tokens", "13 of 14 tasks lower".
   Source: notes
-- **n02-summary**: "Route each task to a free local model first, let an untouchable sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions."
+- **n02-summary**: "Route each task to a free local model first, let an independently run, sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions."
   Source: notes
 - **n02-figures**: "3 rungs", "51 s / 228 tokens first live fix", "21 unit + 104 integration tests".
   Source: notes

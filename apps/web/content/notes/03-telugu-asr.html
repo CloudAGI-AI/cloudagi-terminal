@@ -324,7 +324,7 @@
       <div class="kpi-grid">
         <div class="kpi">
           <div class="kpi-val accent">18.2%</div>
-          <div class="kpi-label">Best FLEURS WER<br>(Koyal 120M; 18.1% 8-bit)</div>
+          <div class="kpi-label">FLEURS WER, Koyal 120M<br>(18.1% at 8-bit)</div>
         </div>
         <div class="kpi">
           <div class="kpi-val accent">12.3%</div>
@@ -572,7 +572,7 @@
     <h2>Our target, limits, and where we are</h2>
     <ul>
       <li><strong>Target:</strong> under 10% lexical WER on FLEURS and under 8% on real farm recordings, in a model a phone browser can hold.</li>
-      <li><strong>Today:</strong> 12.3% lexical WER. Reaching 10% means removing about 22% of the real errors.</li>
+      <li><strong>Today:</strong> 12.3% lexical WER. Reaching 10% means removing about 22% of the 10.4 points of real mishearing.</li>
       <li><strong>Status &amp; limits:</strong> our fine-tuning pipeline passes an end-to-end smoke test (train, stop, resume, export, quantise, score), but the first real training run is not done yet. Our 60 farm clips use one synthetic voice and are not yet checked by a native speaker.</li>
     </ul>
 
