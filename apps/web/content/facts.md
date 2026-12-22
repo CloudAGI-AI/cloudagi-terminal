@@ -6,6 +6,7 @@ Quotes from product sites were taken on 21 December 2026; follow the source link
 ## Sources
 
 - `brief`: CloudAGI's own brief for this site and its update of 21 December 2026 (internal).
+- `arya`: what the founder told us for this site on 22 December 2026 (internal).
 - `rules`: CloudAGI's working rules for its agents, set up in December 2026 (internal).
 - `notes`: the published notes on /notes, with their fact sheets in the site's source.
 
@@ -13,6 +14,14 @@ Quotes from product sites were taken on 21 December 2026; follow the source link
 
 - **company-what**: CloudAGI is an AI consulting and services company based in India.
   Source: brief
+- **company-legal**: The legal name is CloudAGI Technologies Pvt Ltd, registered in India, in Hyderabad.
+  Source: arya
+- **company-contact**: Clients and applicants write to cloudagi.ai@gmail.com.
+  Source: arya
+- **company-offers**: Nothing is on sale at a listed price yet. The two ways in are "contact us" and "work with us".
+  Source: arya
+- **company-today**: CloudAGI is one person today, the founder, helping a handful of clients bring AI into their business and operations.
+  Source: arya
 - **model-yc**: CloudAGI is an AI-native service company in Y Combinator's sense: companies that don't sell a tool to help you do the work: they just do the work.
   Source: brief
 - **model-outcomes**: We sell outcomes, not seats or hours.
