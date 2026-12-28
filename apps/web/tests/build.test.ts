@@ -34,7 +34,7 @@ function sourceNote(file: string): string {
 }
 
 describe.skipIf(!existsSync(app) && process.env.REQUIRE_BUILD !== "1")("built pages", () => {
-  it.each(["index.html", "work.html", "join.html", "contact.html", "about.html"])(
+  it.each(["index.html", "work.html", "join.html", "contact.html", "about.html", "lab.html"])(
     "%s shows only numbers that appear in content/facts.md",
     (file) => {
       // "n8n" is a product name, not a number.

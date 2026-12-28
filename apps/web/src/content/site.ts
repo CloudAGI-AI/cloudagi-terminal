@@ -372,6 +372,10 @@ export const join = {
 };
 
 export const meta = {
+  lab: {
+    text: "Type into a real Linux machine that runs inside your own browser tab.",
+    facts: ["lab-linux"],
+  },
   work: c(
     "AquaLekka, nl2shell and LeSearch Mesh: work done through CloudAGI today.",
     "work-list",
@@ -395,6 +399,105 @@ export const contact = {
   lead: c("Send one message. You reach the founder.", "company-today"),
   company: c("CloudAGI Technologies Private Limited, Hyderabad, India.", "company-legal"),
 };
+
+/** /lab: a Linux machine in the visitor's own tab. Every claim there was tested or is sourced. */
+export const lab = {
+  intro: {
+    text: "Press Start, then type. This is a real Linux machine, and it runs on your own device.",
+    facts: ["lab-linux", "lab-local"],
+  },
+  teaser: {
+    text: "For the curious: a real Linux machine that starts inside your browser tab. No login, and nothing to install.",
+    facts: ["lab-linux", "lab-local"],
+  },
+  size: {
+    text: "Start downloads about 5.6 MB from this site. Nothing for the machine is downloaded before that.",
+    facts: ["lab-download"],
+  },
+  keys: {
+    text: "Tab completes a name. Press Shift and Tab to leave the terminal. To go past it, use the link Skip past the terminal.",
+    facts: ["lab-keys"],
+  },
+  noSupport: {
+    text: "This browser lacks a WebAssembly feature called JSPI. We tested Linux in Chrome on a Mac. You can use the practice shell here.",
+    facts: ["lab-jspi", "lab-tested"],
+  },
+  cannot: { text: "The Linux machine could not start.", facts: ["lab-jspi"] },
+  cannotPractice: { text: "The practice shell could not start.", facts: ["lab-practice"] },
+  skip: "Skip past the terminal",
+  practiceHello: {
+    text: "Practice shell. This is not Linux. It is a small imitation written in JavaScript.",
+    facts: ["lab-practice"],
+  },
+  linuxLabel: "Linux terminal",
+  practiceLabel: "Practice shell terminal",
+  status: {
+    idle: "Not started.",
+    starting: "Starting. The files are downloading.",
+    linux: "Linux is running.",
+    practice: "The practice shell is running. It is not Linux.",
+    stopped: "Stopped. Press Start or Reset for a fresh machine.",
+    failed: "Not running.",
+  },
+  points: [
+    {
+      text: "The machine runs on your device. No server of ours runs your commands.",
+      facts: ["lab-local"],
+    },
+    { text: "You need no login and no key. This page has no analytics.", facts: ["lab-local"] },
+    {
+      text: "The network is off inside the machine. It can reach only itself.",
+      facts: ["lab-network"],
+    },
+    {
+      text: "Going online from the machine would need a relay server run by someone else, so we leave it off.",
+      facts: ["lab-network"],
+    },
+    {
+      text: "Nothing is saved. Reset or reload and you get a fresh machine.",
+      facts: ["lab-fresh"],
+    },
+    {
+      text: "It is a small base system with BusyBox tools. It has no package manager or Python.",
+      facts: ["lab-tools"],
+    },
+    {
+      text: "The practice shell is for browsers that cannot run Linux. It is not Linux.",
+      facts: ["lab-practice"],
+    },
+  ],
+  licences: {
+    text: "The Linux kernel 7.3.8 and BusyBox 1.37.0 are under GPL-2.0. They reach you in the unkernel package, which we serve unchanged.",
+    facts: ["lab-linux", "lab-tools", "lab-licence"],
+  },
+  sources: [
+    {
+      label: "unkernel source for this version",
+      href: "https://github.com/pithings/unkernel/tree/8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+    },
+    {
+      label: "Linux source",
+      href: "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tag/?h=v7.3.8",
+    },
+    {
+      label: "Kernel changes",
+      href: "https://github.com/pithings/unkernel/tree/8c60aa603a3e57e385b2abc7217702faf9a6cf81/kernel/patches",
+    },
+    {
+      label: "BusyBox build recipe",
+      href: "https://gitlab.alpinelinux.org/alpine/aports/-/tree/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox",
+    },
+    { label: "BusyBox source", href: "https://busybox.net/downloads/busybox-1.37.0.tar.bz2" },
+  ],
+  texts: [
+    { label: "GPL-2.0 licence text", file: "GPL-2.0.txt" },
+    { label: "unkernel MIT licence", file: "unkernel-MIT.txt" },
+    { label: "Third party notices", file: "unkernel-third-party.txt" },
+    { label: "xterm.js MIT licence", file: "xterm-MIT.txt" },
+    { label: "just-bash Apache licence", file: "just-bash-Apache-2.0.txt" },
+    { label: "Practice shell third party notices", file: "practice-shell-third-party.txt" },
+  ],
+} as const;
 
 export const founder = {
   name: "Arya Teja Rudraraju",

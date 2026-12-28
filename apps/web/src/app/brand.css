@@ -650,6 +650,28 @@ ol.three li:last-child {
   align-items: center;
 }
 
+/* Lab teaser: what the machine prints */
+.shot {
+  margin: 0;
+  padding: clamp(20px, 2.6vw, 36px);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--chalk);
+  font: 400 clamp(16px, 1.5vw, 20px) / 1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-line;
+}
+.shot b {
+  color: var(--amber);
+  font-weight: 400;
+}
+.shot i {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--amber);
+  vertical-align: text-bottom;
+}
+
 /* Inner pages */
 .page-head {
   padding: clamp(36px, 5vw, 72px) 0 8px;
@@ -894,4 +916,64 @@ ol.three li:last-child {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* /lab: the terminal is the board, so it takes the dark machine colour. */
+.lab {
+  display: grid;
+  gap: 14px;
+  padding-block: 8px 32px;
+}
+.lab p {
+  margin: 0;
+}
+.lab .btn {
+  cursor: pointer;
+}
+.lab button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lab-status {
+  font-weight: 700;
+}
+.lab-failed {
+  border-left: 6px solid var(--signal);
+  padding-left: 12px;
+}
+.lab-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lab-commands legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.lab-commands button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.lab-screen {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.lab-screen:focus-within {
+  outline: 3px solid var(--signal);
+}
+.lab-term {
+  height: min(60vh, 520px);
+  min-height: 320px;
 }

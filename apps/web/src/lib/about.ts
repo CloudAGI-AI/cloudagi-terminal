@@ -59,6 +59,7 @@ export const pages: readonly { path: string; changed?: string }[] = [
   ...NOTES.map((n) => ({ path: `/notes/${n.slug}` })),
   { path: "/join", changed: wordsChanged },
   { path: "/contact", changed: wordsChanged },
+  { path: "/lab" },
   { path: "/facts" },
 ];
 
