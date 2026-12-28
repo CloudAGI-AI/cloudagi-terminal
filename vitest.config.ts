@@ -6,6 +6,7 @@ export default defineConfig({
       "packages/shared/vitest.config.ts",
       "apps/agent-sdk/vitest.config.ts",
       "apps/server/vitest.config.ts",
+      "apps/web/vitest.config.ts",
     ],
   },
 });

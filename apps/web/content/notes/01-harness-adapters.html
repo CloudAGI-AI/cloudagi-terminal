@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness adapters, tested on our own desk — CloudAGI</title>
+<style>
+  :root {
+    --bg: #f8f9f8;
+    --surface: #ffffff;
+    --surface-2: #f1f4f2;
+    --border: #dce1de;
+    --text: #111412;
+    --muted: #4b5550;
+    --accent: #007a4d;
+    --accent-soft: #e6f5ee;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --chart-grid: #d4dad6;
+    --chart-base: #64748b;
+    --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a0a0a;
+      --surface: #121212;
+      --surface-2: #181b19;
+      --border: #262a28;
+      --text: #e8e8e8;
+      --muted: #a2a8a5;
+      --accent: #00d184;
+      --accent-soft: #09261b;
+      --warn: #fbbf24;
+      --warn-soft: #2c1f07;
+      --danger: #f87171;
+      --danger-soft: #2e1111;
+      --chart-grid: #2e3330;
+      --chart-base: #94a3b8;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --surface: #121212;
+    --surface-2: #181b19;
+    --border: #262a28;
+    --text: #e8e8e8;
+    --muted: #a2a8a5;
+    --accent: #00d184;
+    --accent-soft: #09261b;
+    --warn: #fbbf24;
+    --warn-soft: #2c1f07;
+    --danger: #f87171;
+    --danger-soft: #2e1111;
+    --chart-grid: #2e3330;
+    --chart-base: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 18px 64px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand-mark { color: var(--accent); font-size: 17px; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav-link:hover { color: var(--accent); }
+  .theme-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(22px, 5.2vw, 33px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  .summary {
+    border-left: 3px solid var(--accent);
+    padding: 2px 0 2px 14px;
+    margin: 0 0 22px;
+    color: var(--text);
+    font-size: 16px;
+  }
+  .summary p { margin: 0 0 6px; }
+  .summary p:last-child { margin-bottom: 0; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 0 0 28px;
+  }
+  .panel-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .kpi-val.accent { color: var(--accent); }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 34px 0 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 16px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { font-weight: 600; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  a { color: var(--accent); }
+
+  figure {
+    margin: 22px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    break-inside: avoid;
+  }
+  figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .badge-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .callout-warn {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 20px 0;
+  }
+  .callout-warn h2 {
+    border-top: none;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 16px;
+    color: var(--warn);
+  }
+  .callout-warn p:last-child { margin-bottom: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0 18px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  td.num { font-family: var(--font-mono); }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  footer a { font-family: var(--font-mono); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f4;
+      --border: #cccccc; --text: #000000; --muted: #333333;
+      --accent: #005a38; --accent-soft: #eeeeee;
+      --warn: #8a4b00; --warn-soft: #fff8eb;
+      --danger: #991b1b; --chart-grid: #cccccc; --chart-base: #555555;
+    }
+    .theme-btn, .nav-link { display: none; }
+    .wrap { max-width: 100%; padding: 0; }
+    .panel, figure, .callout-warn { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◈</span><span>cloudagi</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="index.html">All notes</a>
+      <a class="nav-link" href="02-agent-ladder.html">Note 02 →</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Note 01 · Local Open Models</p>
+    <h1>Harness adapters, tested on our own desk</h1>
+
+    <div class="summary" aria-label="Three-line summary">
+      <p>A coding model can be trained to fit the exact tool loop it runs in.</p>
+      <p>We tested a published 14 MB harness adapter on a local 4-bit 35B model across 14 of our own tasks.</p>
+      <p>Pass rate stayed flat, output tokens dropped about 16% on average, and the result is not yet statistically certain.</p>
+    </div>
+
+    <section class="panel" aria-labelledby="measured-heading">
+      <div class="panel-title" id="measured-heading">What we measured · 28 runs each (14 task templates × 2 attempts)</div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val accent">27 / 28</div>
+          <div class="kpi-label">Adapter passed<br>(base: 26 / 28)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val accent">0.84×</div>
+          <div class="kpi-label">Output tokens ratio<br>(95% CI: 0.63–1.09)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">13 / 14</div>
+          <div class="kpi-label">Tasks used fewer tokens<br>(1 task went up)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">33 GB</div>
+          <div class="kpi-label">Adapter memory<br>(base: 26.4 GB)</div>
+        </div>
+      </div>
+    </section>
+
+    <h2>The idea</h2>
+    <p>A <strong>harness</strong> is the loop around a model: the prompt, the tools (read, edit, shell), and the rules for when to stop. The same model behaves differently in different harnesses.</p>
+    <p>A <strong>harness adapter</strong> is a small add-on—a LoRA (Low-Rank Adaptation, a lightweight weight patch) of about 14 MB for a 35B-parameter model—trained while the model works inside one unmodified harness.</p>
+    <p><strong>Task filtering matters:</strong> of 1,127 candidate tasks, 858 passed validation. Of those, 151 were always solved and 120 were never solved, so neither teaches anything. Training uses only the tasks the model solves sometimes.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 250" role="img" aria-labelledby="svg1-title svg1-desc">
+        <title id="svg1-title">Five-step harness adapter training cycle</title>
+        <desc id="svg1-desc">A five-step loop: (1) Harness runs real tasks in a sandbox, (2) Proxy records exact tokens produced, (3) Verifier checks if solved, (4) Reward equals solved plus a small bonus for fewer tool calls, (5) AsyncGRPO updates only the 14 MB adapter, then loops back to step 1.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+        <!-- Top row: 1, 2, 3 -->
+        <rect x="14" y="18" width="194" height="76" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="26" y="40" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">1. RUN IN SANDBOX</text>
+        <text x="26" y="60" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Unmodified harness runs</text>
+        <text x="26" y="78" font-family="var(--font-sans)" font-size="13" fill="var(--text)">real tasks on live tools.</text>
+
+        <line x1="208" y1="56" x2="238" y2="56" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="244" y="18" width="194" height="76" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="256" y="40" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">2. RECORD TOKENS</text>
+        <text x="256" y="60" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Proxy captures the exact</text>
+        <text x="256" y="78" font-family="var(--font-sans)" font-size="13" fill="var(--text)">tokens the model emitted.</text>
+
+        <line x1="438" y1="56" x2="468" y2="56" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="474" y="18" width="192" height="76" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="486" y="40" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">3. VERIFY RESULT</text>
+        <text x="486" y="60" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Verifier checks whether</text>
+        <text x="486" y="78" font-family="var(--font-sans)" font-size="13" fill="var(--text)">the task was solved.</text>
+
+        <!-- Down arrow 3 -> 4 -->
+        <path d="M 570 94 L 570 132" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+        <!-- Bottom row: 5 (left), 4 (right) -->
+        <rect x="370" y="138" width="296" height="84" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="384" y="160" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">4. SCORE REWARD</text>
+        <text x="384" y="180" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Reward = solved, plus a small bonus</text>
+        <text x="384" y="198" font-family="var(--font-sans)" font-size="13" fill="var(--text)">for using fewer tool calls.</text>
+
+        <line x1="370" y1="180" x2="338" y2="180" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="14" y="138" width="318" height="84" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="28" y="160" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">5. UPDATE ADAPTER (AsyncGRPO)</text>
+        <text x="28" y="180" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Rollouts and RL updates run separately.</text>
+        <text x="28" y="198" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Only the ~14 MB LoRA adapter changes.</text>
+
+        <!-- Up arrow 5 -> 1 -->
+        <path d="M 110 138 L 110 100" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+      </svg>
+      <figcaption><strong>Figure 1.</strong> The five-step harness adapter training cycle. AsyncGRPO runs rollouts and weight updates separately and updates only the LoRA adapter.</figcaption>
+    </figure>
+
+    <h2>What the authors report</h2>
+    <ul>
+      <li><strong>Older base (27B), one attempt:</strong> SWE-bench Pro in the pi harness rose from 40.0% to 64.0%; Terminal-Bench 2.1 rose from 40.0% to 56.5%. Tool calls fell 53% to 72% on tasks both versions solved.</li>
+      <li><strong>Newer base (35B, the one we run):</strong> no pass-rate difference outside the error bars. Output tokens per solved attempt fell 9% to 11% on Terminal-Bench and 19% to 33% on SWE-bench Pro. The model card calls it a preview.</li>
+      <li><strong>Lesson:</strong> the better the base model already fits the harness, the more the gain shifts from "solves more" to "solves it with less".</li>
+    </ul>
+
+    <h2>Our method and numbers</h2>
+    <p>We ran one desktop machine (Apple silicon, 64 GB) serving the 35B open model quantised to 4 bits locally inside the pi coding agent. We used 14 of our own task templates—bug hunts, log analysis, data joins, a security review, and a git bisect—with 2 attempts each per block, alternating blocks between base and adapter (28 runs each).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Metric (adapter ÷ base, paired by task)</th><th>Point estimate</th><th>95% interval</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Output tokens</td><td class="num">0.84</td><td class="num">0.63 to 1.09</td></tr>
+          <tr><td>Tool calls</td><td class="num">0.91</td><td class="num">0.77 to 1.05</td></tr>
+          <tr><td>Wall time</td><td class="num">0.92</td><td class="num">0.69 to 1.22</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 185" role="img" aria-labelledby="svg3-title svg3-desc">
+        <title id="svg3-title">Adapter-to-base ratios with 95 percent intervals</title>
+        <desc id="svg3-desc">Interval chart comparing adapter divided by base. Output tokens: 0.84 (95% CI 0.63 to 1.09). Tool calls: 0.91 (0.77 to 1.05). Wall time: 0.92 (0.69 to 1.22). All three intervals cross the vertical 1.0 no-change reference line.</desc>
+        <!-- Scale: x from 0.50 (x=170) to 1.30 (x=630), width=460, px per 0.1 = 57.5 -->
+        <!-- 1.0 line at 170 + 5*57.5 = 457.5 -->
+        <line x1="170" y1="24" x2="170" y2="146" stroke="var(--chart-grid)" stroke-width="1"/>
+        <line x1="285" y1="24" x2="285" y2="146" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="400" y1="24" x2="400" y2="146" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="457.5" y1="18" x2="457.5" y2="148" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="572.5" y1="24" x2="572.5" y2="146" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <text x="457.5" y="13" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--warn)">1.0 (no change)</text>
+
+        <!-- Row 1: Output tokens 0.84 (0.63 - 1.09) -->
+        <!-- 0.63 -> 170 + 1.3*57.5 = 244.75; 0.84 -> 170 + 3.4*57.5 = 365.5; 1.09 -> 170 + 5.9*57.5 = 509.25 -->
+        <text x="12" y="52" font-family="var(--font-sans)" font-size="13" font-weight="600" fill="var(--text)">Output tokens</text>
+        <text x="12" y="68" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0.84 (0.63–1.09)</text>
+        <rect x="245" y="45" width="264" height="14" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="365.5" cy="52" r="6" fill="var(--accent)"/>
+
+        <!-- Row 2: Tool calls 0.91 (0.77 - 1.05) -->
+        <!-- 0.77 -> 325.25; 0.91 -> 405.75; 1.05 -> 486.25 -->
+        <text x="12" y="96" font-family="var(--font-sans)" font-size="13" font-weight="600" fill="var(--text)">Tool calls</text>
+        <text x="12" y="112" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0.91 (0.77–1.05)</text>
+        <rect x="325" y="89" width="161" height="14" rx="7" fill="var(--surface-2)" stroke="var(--chart-base)" stroke-width="1.5"/>
+        <circle cx="405.8" cy="96" r="5.5" fill="var(--text)"/>
+
+        <!-- Row 3: Wall time 0.92 (0.69 - 1.22) -->
+        <!-- 0.69 -> 279.25; 0.92 -> 411.5; 1.22 -> 584 -->
+        <text x="12" y="138" font-family="var(--font-sans)" font-size="13" font-weight="600" fill="var(--text)">Wall time</text>
+        <text x="12" y="154" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0.92 (0.69–1.22)</text>
+        <rect x="279" y="131" width="305" height="14" rx="7" fill="var(--surface-2)" stroke="var(--chart-base)" stroke-width="1.5"/>
+        <circle cx="411.5" cy="138" r="5.5" fill="var(--text)"/>
+
+        <!-- Axis labels -->
+        <text x="170" y="172" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0.5×</text>
+        <text x="285" y="172" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0.7×</text>
+        <text x="400" y="172" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0.9×</text>
+        <text x="457.5" y="172" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--warn)">1.0×</text>
+        <text x="572.5" y="172" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">1.2×</text>
+      </svg>
+      <figcaption><strong>Figure 2.</strong> Paired ratios (adapter divided by base) with 95% confidence intervals. All three point estimates are below 1.0, but every interval crosses the 1.0 no-change line.</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 680 356" role="img" aria-labelledby="svg2-title svg2-desc">
+        <title id="svg2-title">Paired dot plot of output tokens across 14 tasks (schematic, 13 of 14 lower)</title>
+        <desc id="svg2-desc">Schematic paired dot plot of 14 tasks. Thirteen tasks show a schematic lower shift from base to adapter without numeric values. One task, git bisect, moved upward from 948 output tokens with the base model to 2,106 output tokens with the adapter.</desc>
+        <!-- Header & legend -->
+        <text x="14" y="20" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--warn)">SCHEMATIC · 13 OF 14 LOWER</text>
+        <circle cx="420" cy="16" r="5" fill="var(--chart-base)"/>
+        <text x="431" y="20" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">Base</text>
+        <circle cx="484" cy="16" r="5" fill="var(--accent)"/>
+        <text x="495" y="20" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">Adapter (lower)</text>
+        <circle cx="614" cy="16" r="5" fill="var(--danger)"/>
+        <text x="625" y="20" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">Higher</text>
+
+        <line x1="14" y1="30" x2="666" y2="30" stroke="var(--border)" stroke-width="1"/>
+
+        <!-- 13 schematic lower rows (y = 48 + i*20) -->
+        <g font-family="var(--font-mono)" font-size="11" fill="var(--muted)">
+          <text x="14" y="52">Task 01</text><line x1="255" y1="48" x2="345" y2="48" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="48" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="48" r="4.5" fill="var(--accent)"/><text x="580" y="52" fill="var(--accent)">lower</text>
+          <text x="14" y="72">Task 02</text><line x1="255" y1="68" x2="345" y2="68" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="68" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="68" r="4.5" fill="var(--accent)"/><text x="580" y="72" fill="var(--accent)">lower</text>
+          <text x="14" y="92">Task 03</text><line x1="255" y1="88" x2="345" y2="88" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="88" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="88" r="4.5" fill="var(--accent)"/><text x="580" y="92" fill="var(--accent)">lower</text>
+          <text x="14" y="112">Task 04</text><line x1="255" y1="108" x2="345" y2="108" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="108" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="108" r="4.5" fill="var(--accent)"/><text x="580" y="112" fill="var(--accent)">lower</text>
+          <text x="14" y="132">Task 05</text><line x1="255" y1="128" x2="345" y2="128" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="128" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="128" r="4.5" fill="var(--accent)"/><text x="580" y="132" fill="var(--accent)">lower</text>
+          <text x="14" y="152">Task 06</text><line x1="255" y1="148" x2="345" y2="148" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="148" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="148" r="4.5" fill="var(--accent)"/><text x="580" y="152" fill="var(--accent)">lower</text>
+          <text x="14" y="172">Task 07</text><line x1="255" y1="168" x2="345" y2="168" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="168" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="168" r="4.5" fill="var(--accent)"/><text x="580" y="172" fill="var(--accent)">lower</text>
+          <text x="14" y="192">Task 08</text><line x1="255" y1="188" x2="345" y2="188" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="188" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="188" r="4.5" fill="var(--accent)"/><text x="580" y="192" fill="var(--accent)">lower</text>
+          <text x="14" y="212">Task 09</text><line x1="255" y1="208" x2="345" y2="208" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="208" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="208" r="4.5" fill="var(--accent)"/><text x="580" y="212" fill="var(--accent)">lower</text>
+          <text x="14" y="232">Task 10</text><line x1="255" y1="228" x2="345" y2="228" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="228" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="228" r="4.5" fill="var(--accent)"/><text x="580" y="232" fill="var(--accent)">lower</text>
+          <text x="14" y="252">Task 11</text><line x1="255" y1="248" x2="345" y2="248" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="248" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="248" r="4.5" fill="var(--accent)"/><text x="580" y="252" fill="var(--accent)">lower</text>
+          <text x="14" y="272">Task 12</text><line x1="255" y1="268" x2="345" y2="268" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="268" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="268" r="4.5" fill="var(--accent)"/><text x="580" y="272" fill="var(--accent)">lower</text>
+          <text x="14" y="292">Task 13</text><line x1="255" y1="288" x2="345" y2="288" stroke="var(--accent)" stroke-width="2"/><circle cx="345" cy="288" r="4.5" fill="var(--chart-base)"/><circle cx="255" cy="288" r="4.5" fill="var(--accent)"/><text x="580" y="292" fill="var(--accent)">lower</text>
+        </g>
+
+        <!-- Row 14: git bisect (measured: 948 -> 2,106) -->
+        <rect x="8" y="302" width="664" height="44" rx="6" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1"/>
+        <text x="16" y="329" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--danger)">git bisect</text>
+        <line x1="255" y1="326" x2="530" y2="326" stroke="var(--danger)" stroke-width="2.5"/>
+        <circle cx="255" cy="326" r="5.5" fill="var(--chart-base)"/>
+        <text x="255" y="316" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">948</text>
+        <circle cx="530" cy="326" r="5.5" fill="var(--danger)"/>
+        <text x="530" y="316" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--danger)">2,106</text>
+        <text x="580" y="329" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--danger)">higher</text>
+      </svg>
+      <figcaption><span class="badge badge-warn">Schematic</span><strong>Figure 3.</strong> Paired direction of output tokens across all 14 tasks (schematic, 13 of 14 lower). Only the one upward task has numeric values shown: <code>git bisect</code> rose from 948 tokens (base) to 2,106 tokens (adapter).</figcaption>
+    </figure>
+
+    <div class="callout-warn">
+      <h2>What went wrong on the way</h2>
+      <p>Our first two runs were invalid. Two copies of the model were loaded at once and the graphics memory ran out; the failures looked like model failures. We now refuse to count any block where the server log shows a memory error, and we run one model at a time.</p>
+    </div>
+
+    <h2>Honest limits</h2>
+    <ul>
+      <li>The 95% confidence interval for output tokens (0.63 to 1.09) still includes 1.0 ("no change").</li>
+      <li>The adapter was trained on full-precision weights, while we run a 4-bit quantised copy that its authors did not test.</li>
+      <li>The adapter instance held 33 GB of memory against 26.4 GB for the base instance.</li>
+      <li>14 task templates is a small sample. A second, quieter run is in progress.</li>
+    </ul>
+
+    <h2>Takeaways for a team</h2>
+    <ol>
+      <li>Measure on your own tasks; public benchmark gains did not transfer one to one.</li>
+      <li>Count tokens and tool calls, not only pass rate: on a local model, they are your latency.</li>
+      <li>Write the invalid-run rule before the run.</li>
+    </ol>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>Hugging Face blog: <a href="https://huggingface.co/blog/harness-hub/harness-adapters">Harness adapters</a></li>
+      <li>TRL documentation: <a href="https://huggingface.co/docs/trl">AsyncGRPO docs</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <span>Measured by CloudAGI — learn more at <a href="https://cloudagi.ai">cloudagi.ai</a>.</span>
+    <a href="02-agent-ladder.html">Next: Note 02, A ladder for agent work →</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  function currentTheme() {
+    var attr = root.getAttribute("data-theme");
+    if (attr) return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function updateLabel() {
+    btn.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode";
+  }
+  btn.addEventListener("click", function() {
+    root.setAttribute("data-theme", currentTheme() === "dark" ? "light" : "dark");
+    updateLabel();
+  });
+  updateLabel();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telugu speech recognition: what open models can do today, measured — CloudAGI</title>
+<style>
+  :root {
+    --bg: #f8f9f8;
+    --surface: #ffffff;
+    --surface-2: #f1f4f2;
+    --border: #dce1de;
+    --text: #111412;
+    --muted: #4b5550;
+    --accent: #007a4d;
+    --accent-soft: #e6f5ee;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --blue: #1d4ed8;
+    --purple: #6d28d9;
+    --slate: #64748b;
+    --chart-grid: #d4dad6;
+    --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a0a0a;
+      --surface: #121212;
+      --surface-2: #181b19;
+      --border: #262a28;
+      --text: #e8e8e8;
+      --muted: #a2a8a5;
+      --accent: #00d184;
+      --accent-soft: #09261b;
+      --warn: #fbbf24;
+      --warn-soft: #2c1f07;
+      --danger: #f87171;
+      --danger-soft: #2e1111;
+      --blue: #60a5fa;
+      --purple: #a78bfa;
+      --slate: #94a3b8;
+      --chart-grid: #2e3330;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --surface: #121212;
+    --surface-2: #181b19;
+    --border: #262a28;
+    --text: #e8e8e8;
+    --muted: #a2a8a5;
+    --accent: #00d184;
+    --accent-soft: #09261b;
+    --warn: #fbbf24;
+    --warn-soft: #2c1f07;
+    --danger: #f87171;
+    --danger-soft: #2e1111;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --slate: #94a3b8;
+    --chart-grid: #2e3330;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 18px 64px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand-mark { color: var(--accent); font-size: 17px; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav-link:hover { color: var(--accent); }
+  .theme-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(22px, 5vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  .summary {
+    border-left: 3px solid var(--accent);
+    padding: 2px 0 2px 14px;
+    margin: 0 0 22px;
+    font-size: 16px;
+  }
+  .summary p { margin: 0 0 6px; }
+  .summary p:last-child { margin-bottom: 0; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 0 0 28px;
+  }
+  .panel-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .kpi-val.accent { color: var(--accent); }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 34px 0 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 16px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { font-weight: 600; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  a { color: var(--accent); }
+
+  figure {
+    margin: 22px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    break-inside: avoid;
+  }
+  figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .callout-warn {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 20px 0;
+  }
+  .callout-warn h2 {
+    border-top: none;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 16px;
+    color: var(--warn);
+  }
+  .callout-warn p:last-child { margin-bottom: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0 10px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  td.num { font-family: var(--font-mono); white-space: nowrap; }
+  .table-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  footer a { font-family: var(--font-mono); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f4;
+      --border: #cccccc; --text: #000000; --muted: #333333;
+      --accent: #005a38; --accent-soft: #eeeeee;
+      --warn: #8a4b00; --warn-soft: #fff8eb;
+      --danger: #991b1b; --danger-soft: #fde8e8;
+      --blue: #1e40af; --purple: #5b21b6; --slate: #555555;
+      --chart-grid: #cccccc;
+    }
+    .theme-btn, .nav-link { display: none; }
+    .wrap { max-width: 100%; padding: 0; }
+    .panel, figure, .callout-warn { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◈</span><span>cloudagi</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="index.html">All notes</a>
+      <a class="nav-link" href="02-agent-ladder.html">← Note 02</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Note 03 · Indian Language Speech</p>
+    <h1>Telugu speech recognition: what open models can do today, measured</h1>
+
+    <div class="summary" aria-label="Three-line summary">
+      <p>We tested six open speech models on 200 FLEURS Telugu clips and 60 synthetic farm sentences.</p>
+      <p>The best is a phone-sized 120-million-parameter model (18.2% WER; 18.1% at 8-bit) where a third of reported errors are spelling and spacing conventions, not mishearing.</p>
+      <p>For farm amounts, however, a larger Telugu-tuned Whisper model leads (98.7% vs 87.0% amounts correct).</p>
+    </div>
+
+    <section class="panel" aria-labelledby="measured-heading">
+      <div class="panel-title" id="measured-heading">What we measured · 200 FLEURS clips (36.6 min) + 60 synthetic farm clips</div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val accent">18.2%</div>
+          <div class="kpi-label">FLEURS WER, Koyal 120M<br>(18.1% at 8-bit)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val accent">12.3%</div>
+          <div class="kpi-label">Lexical WER<br>(5.9 pts are conventions)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">4.9%</div>
+          <div class="kpi-label">Character error rate<br>(Koyal 120M &amp; 8-bit)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">87.0%</div>
+          <div class="kpi-label">Koyal farm amounts<br>(Whisper-Vaani: 98.7%)</div>
+        </div>
+      </div>
+    </section>
+
+    <h2>Why we care &amp; the test</h2>
+    <p>We build a voice assistant for Telugu-speaking fish and shrimp farmers. Every spoken turn goes to a paid cloud model today. A small model running on the phone would make listening free per use.</p>
+    <p>We ran all six models on one desktop machine against <strong>200 clips (36.6 minutes)</strong> from the FLEURS Telugu test split (one recording per distinct sentence), plus <strong>60 synthetic farm sentences</strong> with amounts and quantities (one synthetic voice, not yet checked by a native speaker). We scored <strong>WER</strong> (word error rate: share of words substituted, inserted, or deleted) and <strong>CER</strong> (character error rate).</p>
+
+    <h2>Results on FLEURS Telugu (200 clips)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Size</th><th>WER</th><th>Lexical WER</th><th>CER</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Koyal Telugu</strong> (Conformer, phone-sized)</td><td class="num">120M</td><td class="num">18.2%</td><td class="num">12.3%</td><td class="num">4.9%</td></tr>
+          <tr><td><strong>Koyal Telugu, 8-bit</strong></td><td class="num">120M</td><td class="num">18.1%</td><td class="num">12.4%</td><td class="num">4.9%</td></tr>
+          <tr><td>Whisper large-v3 fine-tuned on Vaani Telugu</td><td class="num">1.5B</td><td class="num">24.4%</td><td class="num">15.3%</td><td class="num">8.6%</td></tr>
+          <tr><td>Omnilingual CTC</td><td class="num">300M</td><td class="num">42.7%</td><td class="num">37.0%</td><td class="num">10.2%</td></tr>
+          <tr><td>Whisper large-v3 turbo (no Telugu fine-tune)</td><td class="num">0.8B</td><td class="num">84.9%</td><td class="num">81.9%</td><td class="num">43.6%</td></tr>
+          <tr><td>Whisper large-v3 (no Telugu fine-tune)</td><td class="num">1.5B</td><td class="num">138.0%</td><td class="num">136.0%</td><td class="num">85.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Plain Whisper large-v3 wrote Kannada script instead of Telugu in 97 of the 200 clips, which is how a WER above 100% happens. A large commercial-grade open model without Telugu training scored 103.9%: language coverage matters more than size.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 318" role="img" aria-labelledby="svg1-title svg1-desc">
+        <title id="svg1-title">Horizontal bar chart of WER and lexical WER for six models on FLEURS Telugu</title>
+        <desc id="svg1-desc">Horizontal grouped bar chart capped at 100 percent. Koyal Telugu 120M: 18.2% WER, 12.3% lexical. Koyal 8-bit: 18.1% WER, 12.4% lexical. Whisper large-v3 Vaani 1.5B: 24.4% WER, 15.3% lexical. Omnilingual CTC 300M: 42.7% WER, 37.0% lexical. Whisper large-v3 turbo 0.8B: 84.9% WER, 81.9% lexical. Whisper large-v3 1.5B: 138.0% WER and 136.0% lexical, both marked off the 100% scale.</desc>
+        <!-- Legend -->
+        <rect x="215" y="10" width="12" height="10" rx="2" fill="var(--slate)"/>
+        <text x="232" y="19" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">WER</text>
+        <rect x="280" y="10" width="12" height="10" rx="2" fill="var(--accent)"/>
+        <text x="297" y="19" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">Lexical WER</text>
+        <text x="660" y="19" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">Axis capped at 100%</text>
+
+        <!-- Plot area: x=215 to x=595 (width=380 => 3.8 px per 1%) -->
+        <line x1="215" y1="30" x2="215" y2="288" stroke="var(--border)" stroke-width="1"/>
+        <line x1="310" y1="30" x2="310" y2="288" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="405" y1="30" x2="405" y2="288" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="500" y1="30" x2="500" y2="288" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="595" y1="30" x2="595" y2="288" stroke="var(--danger)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+        <!-- Row 1: Koyal 120M (18.2%, 12.3%) -->
+        <text x="206" y="48" text-anchor="end" font-family="var(--font-sans)" font-size="12" font-weight="600" fill="var(--text)">Koyal Telugu (120M)</text>
+        <rect x="215" y="36" width="69.2" height="12" rx="2" fill="var(--slate)"/>
+        <text x="290" y="46" font-family="var(--font-mono)" font-size="11" fill="var(--text)">18.2%</text>
+        <rect x="215" y="50" width="46.7" height="12" rx="2" fill="var(--accent)"/>
+        <text x="267" y="60" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">12.3%</text>
+
+        <!-- Row 2: Koyal 8-bit (18.1%, 12.4%) -->
+        <text x="206" y="90" text-anchor="end" font-family="var(--font-sans)" font-size="12" font-weight="600" fill="var(--text)">Koyal 8-bit (120M)</text>
+        <rect x="215" y="78" width="68.8" height="12" rx="2" fill="var(--slate)"/>
+        <text x="290" y="88" font-family="var(--font-mono)" font-size="11" fill="var(--text)">18.1%</text>
+        <rect x="215" y="92" width="47.1" height="12" rx="2" fill="var(--accent)"/>
+        <text x="268" y="102" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">12.4%</text>
+
+        <!-- Row 3: Whisper-Vaani (24.4%, 15.3%) -->
+        <text x="206" y="132" text-anchor="end" font-family="var(--font-sans)" font-size="12" fill="var(--text)">Whisper Vaani (1.5B)</text>
+        <rect x="215" y="120" width="92.7" height="12" rx="2" fill="var(--slate)"/>
+        <text x="313" y="130" font-family="var(--font-mono)" font-size="11" fill="var(--text)">24.4%</text>
+        <rect x="215" y="134" width="58.1" height="12" rx="2" fill="var(--accent)"/>
+        <text x="279" y="144" font-family="var(--font-mono)" font-size="11" fill="var(--accent)">15.3%</text>
+
+        <!-- Row 4: Omnilingual CTC (42.7%, 37.0%) -->
+        <text x="206" y="174" text-anchor="end" font-family="var(--font-sans)" font-size="12" fill="var(--text)">Omnilingual CTC (300M)</text>
+        <rect x="215" y="162" width="162.3" height="12" rx="2" fill="var(--slate)"/>
+        <text x="383" y="172" font-family="var(--font-mono)" font-size="11" fill="var(--text)">42.7%</text>
+        <rect x="215" y="176" width="140.6" height="12" rx="2" fill="var(--accent)"/>
+        <text x="361" y="186" font-family="var(--font-mono)" font-size="11" fill="var(--accent)">37.0%</text>
+
+        <!-- Row 5: Whisper turbo (84.9%, 81.9%) -->
+        <text x="206" y="216" text-anchor="end" font-family="var(--font-sans)" font-size="12" fill="var(--text)">Whisper turbo (0.8B)</text>
+        <rect x="215" y="204" width="322.6" height="12" rx="2" fill="var(--slate)"/>
+        <text x="543" y="214" font-family="var(--font-mono)" font-size="11" fill="var(--text)">84.9%</text>
+        <rect x="215" y="218" width="311.2" height="12" rx="2" fill="var(--accent)"/>
+        <text x="532" y="228" font-family="var(--font-mono)" font-size="11" fill="var(--accent)">81.9%</text>
+
+        <!-- Row 6: Whisper large-v3 (138.0%, 136.0% - off scale) -->
+        <text x="206" y="258" text-anchor="end" font-family="var(--font-sans)" font-size="12" fill="var(--danger)">Whisper large-v3 (1.5B)</text>
+        <rect x="215" y="246" width="380" height="12" rx="2" fill="var(--danger)"/>
+        <text x="601" y="256" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--danger)">138.0% →</text>
+        <rect x="215" y="260" width="380" height="12" rx="2" fill="var(--danger)" opacity="0.65"/>
+        <text x="601" y="270" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--danger)">136.0% →</text>
+
+        <!-- Axis labels -->
+        <text x="215" y="306" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0%</text>
+        <text x="310" y="306" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">25%</text>
+        <text x="405" y="306" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">50%</text>
+        <text x="500" y="306" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">75%</text>
+        <text x="595" y="306" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--danger)">100% (cap)</text>
+      </svg>
+      <figcaption><strong>Figure 1.</strong> WER and lexical WER across all six models on 200 FLEURS Telugu clips. The x-axis caps at 100%; Whisper large-v3 (138.0% WER / 136.0% lexical WER) extends off the scale.</figcaption>
+    </figure>
+
+    <h2>The finding: what the 18.2% is made of</h2>
+    <p>Of Koyal Telugu's 18.2 points of word error, <strong>5.9 points</strong> are writing conventions rather than mishearing—punctuation is already 0 points (ignored by our scorer). With conventions forgiven, error drops to <strong>12.3% ("lexical WER")</strong>.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 176" role="img" aria-labelledby="svg2-title svg2-desc">
+        <title id="svg2-title">Stacked bar breaking down Koyal Telugu 18.2 percent WER</title>
+        <desc id="svg2-desc">A single stacked bar summing to 18.2 points of word error: 10.4 points real mishearing in Telugu script, 5.1 points words split or joined differently, 1.9 points English names in Latin versus Telugu script, 0.5 points numbers as digits versus words, and 0.3 points spelling variants.</desc>
+        <!-- Total width = 640 (x=20 to x=660); 18.2 pts => 35.1648 px per pt -->
+        <!-- 10.4 -> 365.7; 5.1 -> 179.3; 1.9 -> 66.8; 0.5 -> 17.6; 0.3 -> 10.6 -->
+        <text x="20" y="20" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">KOYAL TELUGU WER BREAKDOWN (TOTAL = 18.2 POINTS)</text>
+
+        <rect x="20" y="34" width="365.7" height="36" rx="4" fill="var(--danger)"/>
+        <text x="202" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="#ffffff">10.4 real mishearing</text>
+
+        <rect x="385.7" y="34" width="179.3" height="36" fill="var(--accent)"/>
+        <text x="475" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="#ffffff">5.1 split/join</text>
+
+        <rect x="565.0" y="34" width="66.8" height="36" fill="var(--blue)"/>
+        <text x="598" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="#ffffff">1.9</text>
+
+        <rect x="631.8" y="34" width="17.6" height="36" fill="var(--warn)"/>
+        <rect x="649.4" y="34" width="10.6" height="36" rx="2" fill="var(--purple)"/>
+
+        <!-- Legend rows underneath -->
+        <rect x="20" y="92" width="12" height="12" rx="2" fill="var(--danger)"/>
+        <text x="38" y="102" font-family="var(--font-sans)" font-size="12" fill="var(--text)"><tspan font-weight="700">10.4</tspan> Real mishearing in Telugu script (names, single-vowel slips)</text>
+
+        <rect x="20" y="114" width="12" height="12" rx="2" fill="var(--accent)"/>
+        <text x="38" y="124" font-family="var(--font-sans)" font-size="12" fill="var(--text)"><tspan font-weight="700">5.1</tspan> Words split or joined differently (both valid Telugu)</text>
+
+        <rect x="20" y="136" width="12" height="12" rx="2" fill="var(--blue)"/>
+        <text x="38" y="146" font-family="var(--font-sans)" font-size="12" fill="var(--text)"><tspan font-weight="700">1.9</tspan> English names in Latin vs Telugu script</text>
+
+        <rect x="360" y="136" width="12" height="12" rx="2" fill="var(--warn)"/>
+        <text x="378" y="146" font-family="var(--font-sans)" font-size="12" fill="var(--text)"><tspan font-weight="700">0.5</tspan> Digits vs words</text>
+
+        <rect x="520" y="136" width="12" height="12" rx="2" fill="var(--purple)"/>
+        <text x="538" y="146" font-family="var(--font-sans)" font-size="12" fill="var(--text)"><tspan font-weight="700">0.3</tspan> Spelling variants</text>
+
+        <text x="20" y="168" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">Punctuation: 0 pts (ignored by scorer) · Conventions total: 5.9 pts → 12.3% lexical WER</text>
+      </svg>
+      <figcaption><strong>Figure 2.</strong> Breakdown of Koyal Telugu's 18.2 WER points. Nearly one third (5.9 points) comes from writing conventions rather than mishearing.</figcaption>
+    </figure>
+
+    <div class="callout-warn">
+      <h2>What went wrong with our first scorer</h2>
+      <p>A second model reviewed our lexical scorer and found <strong>7 ways</strong> the first version forgave real errors. All 7 are fixed and are now self-tests.</p>
+    </div>
+
+    <h2>On farm sentences (60 synthetic clips)</h2>
+    <p>On 60 synthetic farm sentences with amounts and quantities, <strong>Koyal</strong> scored 15.4% WER, 11.3% lexical WER, and <strong>87.0% of amounts correct</strong>. <strong>Whisper fine-tuned on Vaani</strong> scored 13.9% WER and <strong>98.7% of amounts correct</strong>.</p>
+    <p><strong>Lesson:</strong> the model with the best general score is not the best at numbers. For an app that records money, amounts are the metric.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 132" role="img" aria-labelledby="svg4-title svg4-desc">
+        <title id="svg4-title">Comparison of amounts correct on 60 synthetic farm clips</title>
+        <desc id="svg4-desc">Two horizontal bars comparing share of spoken amounts transcribed accurately on 60 synthetic farm clips: Koyal Telugu 120M scores 87.0 percent; Whisper large-v3 fine-tuned on Vaani 1.5B scores 98.7 percent.</desc>
+        <text x="20" y="20" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">AMOUNTS CORRECT ON 60 SYNTHETIC FARM CLIPS</text>
+
+        <!-- Bar scale: x=220 to x=600 (380px = 100%) -->
+        <text x="210" y="58" text-anchor="end" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Koyal Telugu (120M)</text>
+        <rect x="220" y="42" width="380" height="22" rx="4" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+        <rect x="220" y="42" width="330.6" height="22" rx="4" fill="var(--warn)"/>
+        <text x="610" y="58" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--warn)">87.0%</text>
+
+        <text x="210" y="98" text-anchor="end" font-family="var(--font-sans)" font-size="13" font-weight="600" fill="var(--text)">Whisper Vaani (1.5B)</text>
+        <rect x="220" y="82" width="380" height="22" rx="4" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+        <rect x="220" y="82" width="375.1" height="22" rx="4" fill="var(--accent)"/>
+        <text x="610" y="98" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--accent)">98.7%</text>
+
+        <text x="220" y="122" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">0%</text>
+        <text x="410" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">50%</text>
+        <text x="600" y="122" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">100%</text>
+      </svg>
+      <figcaption><strong>Figure 3.</strong> Share of amounts transcribed accurately on 60 synthetic farm sentences (one synthetic voice, not yet verified by a native speaker).</figcaption>
+    </figure>
+
+    <h2>How the best model is built</h2>
+    <p>Per its Hugging Face model card (<code>adalat-ai/koyal-te-120m-1.0</code>, licence CC-BY-4.0), Koyal Telugu uses a <strong>17-layer Conformer encoder</strong> pretrained without labels on <strong>279,000 hours</strong> of raw audio across 22 Indian languages, then fine-tuned on about <strong>1,720 hours</strong> of transcribed Telugu.</p>
+    <p>Two output heads are trained together: <strong>CTC</strong> (Connectionist Temporal Classification: fast, simple) and a <strong>TDT transducer</strong> (Token-and-Duration Transducer: predicts both each token and how long it lasts). It uses a small vocabulary of <strong>512 word pieces</strong> and outputs punctuation and numerals, which is why naive scoring punishes it.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 156" role="img" aria-labelledby="svg3-title svg3-desc">
+        <title id="svg3-title">Block diagram of Koyal Telugu 120M model</title>
+        <desc id="svg3-desc">Left-to-right architecture diagram: Audio flows into Features, then into a 17-layer Conformer encoder, which branches into two parallel output heads (CTC and TDT transducer), both producing Text from a 512 word-piece vocabulary.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+
+        <rect x="12" y="52" width="84" height="52" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="54" y="82" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">Audio</text>
+
+        <line x1="96" y1="78" x2="116" y2="78" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="122" y="52" width="96" height="52" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="170" y="82" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">Features</text>
+
+        <line x1="218" y1="78" x2="238" y2="78" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="244" y="38" width="154" height="80" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="321" y="68" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">17-layer Conformer</text>
+        <text x="321" y="86" text-anchor="middle" font-family="var(--font-sans)" font-size="12" fill="var(--text)">Encoder (120M)</text>
+        <text x="321" y="104" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--muted)">279k h pretrain</text>
+
+        <!-- Branch to two heads -->
+        <path d="M 398 64 L 428 42" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+        <path d="M 398 92 L 428 114" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+        <rect x="434" y="18" width="124" height="48" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="496" y="40" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">CTC head</text>
+        <text x="496" y="56" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted)">fast, simple</text>
+
+        <rect x="434" y="90" width="124" height="48" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="496" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">Transducer</text>
+        <text x="496" y="128" text-anchor="middle" font-family="var(--font-sans)" font-size="11" fill="var(--muted)">TDT + durations</text>
+
+        <!-- Merge to Text -->
+        <path d="M 558 42 L 584 68" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+        <path d="M 558 114 L 584 88" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+        <rect x="590" y="44" width="78" height="68" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="629" y="74" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">Text</text>
+        <text x="629" y="92" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--muted)">512 pieces</text>
+      </svg>
+      <figcaption><strong>Figure 4.</strong> Koyal Telugu 120M architecture: audio features feed a 17-layer Conformer encoder with joint CTC and TDT transducer heads.</figcaption>
+    </figure>
+
+    <h2>What the open data looks like</h2>
+    <ul>
+      <li><strong>IndicVoices:</strong> 7,348 hours across 22 languages, 74% unscripted speech, 16,237 speakers.</li>
+      <li><strong>Vaani:</strong> about 31,270 hours of audio across 165 districts, about 2,067 hours transcribed; speakers describe pictures in their own dialect.</li>
+      <li><strong>The catch:</strong> the best open Telugu model has already been trained on almost all the open Telugu data. More of the same will not help. Gains must come from district dialect speech, farm vocabulary, amounts, and Telugu mixed with English.</li>
+    </ul>
+
+    <h2>Our target, limits, and where we are</h2>
+    <ul>
+      <li><strong>Target:</strong> under 10% lexical WER on FLEURS and under 8% on real farm recordings, in a model a phone browser can hold.</li>
+      <li><strong>Today:</strong> 12.3% lexical WER. Reaching 10% means removing about 22% of the 10.4 points of real mishearing.</li>
+      <li><strong>Status &amp; limits:</strong> our fine-tuning pipeline passes an end-to-end smoke test (train, stop, resume, export, quantise, score), but the first real training run is not done yet. Our 60 farm clips use one synthetic voice and are not yet checked by a native speaker.</li>
+    </ul>
+
+    <h2>Takeaways for a team</h2>
+    <ol>
+      <li>Split your error rate into classes before you train anything. A third of ours was not error.</li>
+      <li>Pick the metric your product needs. For money, score amounts.</li>
+      <li>Check what the best open model was trained on before you collect the same data again.</li>
+    </ol>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>Koyal Telugu model card (CC-BY-4.0): <a href="https://huggingface.co/adalat-ai/koyal-te-120m-1.0">adalat-ai/koyal-te-120m-1.0</a></li>
+      <li>Dataset papers: IndicVoices and Vaani (cited for open Indian speech coverage).</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span>Measured by CloudAGI — learn more at <a href="https://cloudagi.ai">cloudagi.ai</a>.</span>
+    <a href="02-agent-ladder.html">← Previous: Note 02, A ladder for agent work</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  function currentTheme() {
+    var attr = root.getAttribute("data-theme");
+    if (attr) return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function updateLabel() {
+    btn.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode";
+  }
+  btn.addEventListener("click", function() {
+    root.setAttribute("data-theme", currentTheme() === "dark" ? "light" : "dark");
+    updateLabel();
+  });
+  updateLabel();
+})();
+</script>
+</body>
+</html>

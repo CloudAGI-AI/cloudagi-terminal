@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudAGI — Field Notes &amp; Measured Explainers</title>
+<style>
+  :root {
+    --bg: #f8f9f8;
+    --surface: #ffffff;
+    --surface-2: #f1f4f2;
+    --border: #dde2df;
+    --text: #111412;
+    --muted: #4b5550;
+    --accent: #007a4d;
+    --accent-soft: #e6f5ee;
+    --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a0a0a;
+      --surface: #121212;
+      --surface-2: #181a19;
+      --border: #262927;
+      --text: #e8e8e8;
+      --muted: #a0a6a3;
+      --accent: #00d184;
+      --accent-soft: #09261b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --surface: #121212;
+    --surface-2: #181a19;
+    --border: #262927;
+    --text: #e8e8e8;
+    --muted: #a0a6a3;
+    --accent: #00d184;
+    --accent-soft: #09261b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 18px 64px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark { color: var(--accent); font-size: 18px; }
+  .theme-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(24px, 5vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0 0 32px;
+    max-width: 62ch;
+  }
+  .cards {
+    display: grid;
+    gap: 16px;
+  }
+  .card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .card h2 {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 8px;
+  }
+  .card p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+    color: var(--text);
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; font-family: var(--font-mono); }
+  footer a:hover { text-decoration: underline; }
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #ccc; }
+    .theme-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◈</span><span>cloudagi</span></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+  </header>
+
+  <main>
+    <h1>Measured AI Explainers</h1>
+    <p class="lead">Plain-language engineering notes from CloudAGI. We test agent claims on our own desk, publish the exact numbers, and show what broke along the way.</p>
+
+    <div class="cards">
+      <a class="card" href="01-harness-adapters.html">
+        <div class="card-num">Note 01 · Local Models</div>
+        <h2>Harness adapters, tested on our own desk</h2>
+        <p>We tested a published 14 MB LoRA harness adapter on a local 4-bit 35B model across 14 of our own task templates. Close pass rates, about 16% fewer output tokens, not yet statistically certain.</p>
+        <div class="pills">
+          <span class="pill">27/28 vs 26/28 passed</span>
+          <span class="pill">0.84× output tokens</span>
+          <span class="pill">13 of 14 tasks lower</span>
+        </div>
+      </a>
+
+      <a class="card" href="02-agent-ladder.html">
+        <div class="card-num">Note 02 · Agent Routing</div>
+        <h2>A ladder for agent work: cheap model first, proof before promotion</h2>
+        <p>Route each task to a free local model first, let an independently run, sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions.</p>
+        <div class="pills">
+          <span class="pill">3 rungs</span>
+          <span class="pill">51 s / 228 tokens first live fix</span>
+          <span class="pill">21 unit + 104 integration tests</span>
+        </div>
+      </a>
+
+      <a class="card" href="03-telugu-asr.html">
+        <div class="card-num">Note 03 · Indian Language Speech</div>
+        <h2>Telugu speech recognition: what open models can do today, measured</h2>
+        <p>Six open speech models tested on 200 FLEURS Telugu clips and 60 synthetic farm sentences. A phone-sized 120M model leads at 18.2% WER (12.3% lexical), while Whisper-Vaani leads on farm amounts.</p>
+        <div class="pills">
+          <span class="pill">18.2% WER / 12.3% lexical</span>
+          <span class="pill">4.9% CER (120M)</span>
+          <span class="pill">87.0% vs 98.7% amounts</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    Built by CloudAGI — more at <a href="https://cloudagi.ai">cloudagi.ai</a>.
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  function currentTheme() {
+    var attr = root.getAttribute("data-theme");
+    if (attr) return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function updateLabel() {
+    btn.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode";
+  }
+  btn.addEventListener("click", function() {
+    root.setAttribute("data-theme", currentTheme() === "dark" ? "light" : "dark");
+    updateLabel();
+  });
+  updateLabel();
+})();
+</script>
+</body>
+</html>

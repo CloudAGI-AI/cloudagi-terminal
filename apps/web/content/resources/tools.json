@@ -1,0 +1,170 @@
+{
+  "checked": "2026-12-28",
+  "tools": [
+    {
+      "group": "Look after customers",
+      "repo": "chatwoot/chatwoot",
+      "name": "Chatwoot",
+      "what": "One inbox for website chat, email and social messages.",
+      "good": "Shops and support teams who miss messages",
+      "stars": 42025,
+      "license": null,
+      "updated": "2026-12-25",
+      "archived": false
+    },
+    {
+      "group": "Look after customers",
+      "repo": "twentyhq/twenty",
+      "name": "Twenty",
+      "what": "Keeps track of customers, deals and follow-ups. An open alternative to Salesforce.",
+      "good": "Sales teams leaving spreadsheets",
+      "stars": 62842,
+      "license": null,
+      "updated": "2026-12-28",
+      "archived": false
+    },
+    {
+      "group": "Look after customers",
+      "repo": "pipecat-ai/pipecat",
+      "name": "Pipecat",
+      "what": "Building blocks for AI that talks on a call. Needs a developer.",
+      "good": "Teams building a voice assistant",
+      "stars": 18235,
+      "license": "BSD-2-Clause",
+      "updated": "2026-12-27",
+      "archived": false
+    },
+    {
+      "group": "Sort the paperwork",
+      "repo": "paperless-ngx/paperless-ngx",
+      "name": "Paperless-ngx",
+      "what": "Scan papers once, then find any of them by searching.",
+      "good": "Offices with full filing cabinets",
+      "stars": 49967,
+      "license": "GPL-3.0",
+      "updated": "2026-12-28",
+      "archived": false
+    },
+    {
+      "group": "Sort the paperwork",
+      "repo": "docling-project/docling",
+      "name": "Docling",
+      "what": "Turns PDFs and office files into clean text that AI can read.",
+      "good": "Anyone feeding documents to AI",
+      "stars": 72509,
+      "license": "MIT",
+      "updated": "2026-12-27",
+      "archived": false
+    },
+    {
+      "group": "Sort the paperwork",
+      "repo": "documenso/documenso",
+      "name": "Documenso",
+      "what": "Send documents for signing. An open alternative to DocuSign.",
+      "good": "Businesses sending contracts",
+      "stars": 16210,
+      "license": "AGPL-3.0",
+      "updated": "2026-12-24",
+      "archived": false
+    },
+    {
+      "group": "Run the business",
+      "repo": "frappe/erpnext",
+      "name": "ERPNext",
+      "what": "Accounts, stock, buying and selling in one system.",
+      "good": "Growing companies ready for an ERP",
+      "stars": 42556,
+      "license": "GPL-3.0",
+      "updated": "2026-12-28",
+      "archived": false
+    },
+    {
+      "group": "Run the business",
+      "repo": "metabase/metabase",
+      "name": "Metabase",
+      "what": "Ask questions of your business data and get charts.",
+      "good": "Owners who wait for reports",
+      "stars": 51155,
+      "license": null,
+      "updated": "2026-12-28",
+      "archived": false
+    },
+    {
+      "group": "Run the business",
+      "repo": "n8n-io/n8n",
+      "name": "n8n",
+      "what": "Connects your apps, so one event starts the next job.",
+      "good": "Teams copying data between apps",
+      "stars": 215777,
+      "license": null,
+      "updated": "2026-12-28",
+      "archived": false
+    },
+    {
+      "group": "Run the business",
+      "repo": "activepieces/activepieces",
+      "name": "Activepieces",
+      "what": "Another way to connect apps and AI, built step by step.",
+      "good": "Teams comparing options with n8n",
+      "stars": 26340,
+      "license": null,
+      "updated": "2026-12-28",
+      "archived": false
+    },
+    {
+      "group": "Keep AI in-house",
+      "repo": "ollama/ollama",
+      "name": "Ollama",
+      "what": "Runs AI models on your own computer.",
+      "good": "Work that should stay on your machine",
+      "stars": 191656,
+      "license": "MIT",
+      "updated": "2026-12-28",
+      "archived": false
+    },
+    {
+      "group": "Keep AI in-house",
+      "repo": "ggml-org/whisper.cpp",
+      "name": "whisper.cpp",
+      "what": "Turns speech into text on your own computer.",
+      "good": "Meetings, calls and voice notes",
+      "stars": 56522,
+      "license": "MIT",
+      "updated": "2026-12-11",
+      "archived": false
+    },
+    {
+      "group": "Get found",
+      "repo": "every-app/open-seo",
+      "name": "OpenSEO",
+      "what": "Shows what people search for and where your site ranks. The search data is paid for separately.",
+      "good": "Anyone improving their website",
+      "stars": 31596,
+      "license": "MIT",
+      "updated": "2026-12-24",
+      "archived": false
+    },
+    {
+      "group": "Get found",
+      "repo": "gitroomhq/postiz-app",
+      "name": "Postiz",
+      "what": "Plan and schedule posts for many social channels.",
+      "good": "Small teams posting every week",
+      "stars": 44655,
+      "license": "AGPL-3.0",
+      "updated": "2026-12-28",
+      "archived": false
+    },
+    {
+      "group": "Get found",
+      "repo": "OpenCut-app/OpenCut",
+      "name": "OpenCut",
+      "what": "A free video editor. An open alternative to CapCut.",
+      "good": "Anyone making short videos",
+      "stars": 101217,
+      "license": "MIT",
+      "updated": "2026-09-24",
+      "archived": false
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A ladder for agent work: cheap model first, proof before promotion — CloudAGI</title>
+<style>
+  :root {
+    --bg: #f8f9f8;
+    --surface: #ffffff;
+    --surface-2: #f1f4f2;
+    --border: #dce1de;
+    --text: #111412;
+    --muted: #4b5550;
+    --accent: #007a4d;
+    --accent-soft: #e6f5ee;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a0a0a;
+      --surface: #121212;
+      --surface-2: #181b19;
+      --border: #262a28;
+      --text: #e8e8e8;
+      --muted: #a2a8a5;
+      --accent: #00d184;
+      --accent-soft: #09261b;
+      --warn: #fbbf24;
+      --warn-soft: #2c1f07;
+      --danger: #f87171;
+      --danger-soft: #2e1111;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --surface: #121212;
+    --surface-2: #181b19;
+    --border: #262a28;
+    --text: #e8e8e8;
+    --muted: #a2a8a5;
+    --accent: #00d184;
+    --accent-soft: #09261b;
+    --warn: #fbbf24;
+    --warn-soft: #2c1f07;
+    --danger: #f87171;
+    --danger-soft: #2e1111;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 18px 64px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand-mark { color: var(--accent); font-size: 17px; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav-link:hover { color: var(--accent); }
+  .theme-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(22px, 5vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  .summary {
+    border-left: 3px solid var(--accent);
+    padding: 2px 0 2px 14px;
+    margin: 0 0 22px;
+    font-size: 16px;
+  }
+  .summary p { margin: 0 0 6px; }
+  .summary p:last-child { margin-bottom: 0; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 0 0 28px;
+  }
+  .panel-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .kpi-val.accent { color: var(--accent); }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 34px 0 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 16px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { font-weight: 600; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  a { color: var(--accent); }
+
+  figure {
+    margin: 22px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    break-inside: avoid;
+  }
+  figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .callout-warn {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 20px 0;
+  }
+  .callout-warn h2 {
+    border-top: none;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 16px;
+    color: var(--warn);
+  }
+  .callout-warn ul { margin-bottom: 0; }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  footer a { font-family: var(--font-mono); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f4;
+      --border: #cccccc; --text: #000000; --muted: #333333;
+      --accent: #005a38; --accent-soft: #eeeeee;
+      --warn: #8a4b00; --warn-soft: #fff8eb;
+      --danger: #991b1b; --danger-soft: #fde8e8;
+    }
+    .theme-btn, .nav-link { display: none; }
+    .wrap { max-width: 100%; padding: 0; }
+    .panel, figure, .callout-warn { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◈</span><span>cloudagi</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="index.html">All notes</a>
+      <a class="nav-link" href="01-harness-adapters.html">← Note 01</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Note 02 · Agent Routing &amp; Verification</p>
+    <h1>A ladder for agent work: cheap model first, proof before promotion</h1>
+
+    <div class="summary" aria-label="Three-line summary">
+      <p>Give each coding task to the cheapest agent first, and let an independent check decide whether it succeeded.</p>
+      <p>Pass only failures up to a stronger model, while recording every attempt as future training data.</p>
+      <p>Building the check was the hard part: two independent model reviews broke our first two versions.</p>
+    </div>
+
+    <section class="panel" aria-labelledby="measured-heading">
+      <div class="panel-title" id="measured-heading">What we measured · First live run &amp; final test suite</div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val accent">51 s</div>
+          <div class="kpi-label">First live fix on Rung 1<br>(units-conversion bug)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val accent">228</div>
+          <div class="kpi-label">Output tokens used<br>(3 tool calls, $0 paid API)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">2</div>
+          <div class="kpi-label">Adversarial reviews<br>(both broke early builds)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">125</div>
+          <div class="kpi-label">Passing tests now<br>(21 unit + 104 integration)</div>
+        </div>
+      </div>
+    </section>
+
+    <h2>The idea</h2>
+    <p>A <strong>check</strong> is a command supplied by the caller that exits <code>0</code> only when the work is right. Before any agent starts, the check must fail—a check that already passes proves nothing.</p>
+    <p>The ladder runs the check itself, inside a sandbox, on a clean copy. The agent never reports its own success. Every attempt writes a record: which rung ran, pass or fail, tokens, tool calls, and time. Those records later become training data for the local model.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 310" role="img" aria-labelledby="svg1-title svg1-desc">
+        <title id="svg1-title">Three-rung agent ladder with proof before promotion</title>
+        <desc id="svg1-desc">A three-rung ladder rising from bottom to top. Task and failing check enter at Rung 1 (local open model, free per task). An arrow goes up to Rung 2 (mid-priced cloud agent) only when the check fails, and up to Rung 3 (strongest cloud agent) only when Rung 2's check fails. Every rung writes a record to the attempt log on the right.</desc>
+        <defs>
+          <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)"/>
+          </marker>
+          <marker id="arr-rec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+
+        <!-- Rung 3 (top) -->
+        <rect x="20" y="18" width="380" height="62" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="36" y="42" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">RUNG 3 · STRONGEST CLOUD AGENT</text>
+        <text x="36" y="62" font-family="var(--font-sans)" font-size="13" fill="var(--muted)">Called only when Rung 1 and Rung 2 fail the check.</text>
+
+        <!-- Arrow 2 -> 3 -->
+        <line x1="210" y1="118" x2="210" y2="86" stroke="var(--warn)" stroke-width="2" marker-end="url(#arr-up)"/>
+        <text x="220" y="106" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--warn)">check failed</text>
+
+        <!-- Rung 2 (middle) -->
+        <rect x="20" y="118" width="380" height="62" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="36" y="142" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">RUNG 2 · MID-PRICED CLOUD AGENT</text>
+        <text x="36" y="162" font-family="var(--font-sans)" font-size="13" fill="var(--muted)">Gets redacted context; runs under the same check.</text>
+
+        <!-- Arrow 1 -> 2 -->
+        <line x1="210" y1="218" x2="210" y2="186" stroke="var(--warn)" stroke-width="2" marker-end="url(#arr-up)"/>
+        <text x="220" y="206" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--warn)">check failed</text>
+
+        <!-- Rung 1 (bottom) -->
+        <rect x="20" y="218" width="380" height="68" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="36" y="242" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">RUNG 1 · LOCAL OPEN MODEL (FREE PER TASK)</text>
+        <text x="36" y="262" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Task + failing check enter here first. Stops on pass.</text>
+
+        <!-- Record column (right) -->
+        <rect x="466" y="18" width="194" height="268" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="482" y="46" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">ATTEMPT RECORD</text>
+        <text x="482" y="72" font-family="var(--font-sans)" font-size="13" fill="var(--text)">Written at every rung:</text>
+        <text x="482" y="98" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">• rung</text>
+        <text x="482" y="118" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">• pass / fail</text>
+        <text x="482" y="138" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">• output tokens</text>
+        <text x="482" y="158" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">• tool calls</text>
+        <text x="482" y="178" font-family="var(--font-mono)" font-size="12" fill="var(--muted)">• wall time</text>
+        <text x="482" y="220" font-family="var(--font-sans)" font-size="12" fill="var(--text)">Becomes training data</text>
+        <text x="482" y="238" font-family="var(--font-sans)" font-size="12" fill="var(--text)">for the local model.</text>
+
+        <!-- Record arrows -->
+        <line x1="400" y1="49" x2="460" y2="49" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr-rec)"/>
+        <line x1="400" y1="149" x2="460" y2="149" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr-rec)"/>
+        <line x1="400" y1="252" x2="460" y2="252" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr-rec)"/>
+      </svg>
+      <figcaption><strong>Figure 1.</strong> The three-rung ladder. Work moves up only when the independent check fails; every rung logs a record.</figcaption>
+    </figure>
+
+    <h2>What a real run looks like</h2>
+    <p>Our first live task was a units-conversion bug. The local model on Rung 1 fixed it in <strong>51 seconds</strong> using <strong>3 tool calls</strong> and <strong>228 output tokens</strong>. The check passed; no paid model was called.</p>
+
+    <h2>How it was built (and what went wrong twice)</h2>
+    <p>One agent wrote the ladder. A different model reviewed it with one instruction: <strong>break it</strong>. Both review rounds found real holes before we relied on it.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 232" role="img" aria-labelledby="svg2-title svg2-desc">
+        <title id="svg2-title">Sandbox boundary between agent and checker</title>
+        <desc id="svg2-desc">Two-column sandbox diagram. Left side shows what the agent can write: its isolated working copy. Right side shows what only the check controls and reads: protected read-only test files, a clean copy of the repo, a private home folder, and an allow-list of environment variables, with secrets redacted before escalation.</desc>
+        <!-- Agent zone -->
+        <rect x="14" y="16" width="290" height="200" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="30" y="42" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">AGENT CAN WRITE</text>
+        <rect x="30" y="58" width="258" height="58" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+        <text x="44" y="82" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--text)">Agent working copy</text>
+        <text x="44" y="102" font-family="var(--font-sans)" font-size="12" fill="var(--muted)">Edits source files; no shared .git dir.</text>
+        <rect x="30" y="130" width="258" height="68" rx="6" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1"/>
+        <text x="44" y="154" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--danger)">Blocked from agent</text>
+        <text x="44" y="174" font-family="var(--font-sans)" font-size="12" fill="var(--text)">Cannot edit protected tests or</text>
+        <text x="44" y="190" font-family="var(--font-sans)" font-size="12" fill="var(--text)">report its own pass/fail status.</text>
+
+        <!-- Boundary -->
+        <text x="340" y="13" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">SANDBOX WALL</text>
+        <line x1="340" y1="22" x2="340" y2="216" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+
+        <!-- Check zone -->
+        <rect x="376" y="16" width="290" height="200" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="392" y="42" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">ONLY THE CHECK READS / RUNS</text>
+        <text x="392" y="70" font-family="var(--font-sans)" font-size="13" fill="var(--text)">• Clean copy of the repository</text>
+        <text x="392" y="96" font-family="var(--font-sans)" font-size="13" fill="var(--text)">• Protected test files (read-only)</text>
+        <text x="392" y="122" font-family="var(--font-sans)" font-size="13" fill="var(--text)">• Private home folder</text>
+        <text x="392" y="148" font-family="var(--font-sans)" font-size="13" fill="var(--text)">• Allow-listed environment variables</text>
+        <text x="392" y="174" font-family="var(--font-sans)" font-size="13" fill="var(--text)">• Secrets redacted before next rung</text>
+        <text x="392" y="200" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">Exit 0 = pass · non-zero = promote</text>
+      </svg>
+      <figcaption><strong>Figure 2.</strong> The sandbox separation between the agent's writable working copy and the check's isolated, read-only verification environment.</figcaption>
+    </figure>
+
+    <div class="callout-warn">
+      <h2>What broke in two adversarial reviews</h2>
+      <ul>
+        <li><strong>Review 1:</strong> the agent's copy shared the repo's internal git folder, so it could swap checked code via git's replace mechanism or a checkout hook. The check also ran agent code outside any sandbox, recorded a quota error as a model failure, and left background processes alive.</li>
+        <li><strong>Review 2 (on the fixed version):</strong> the agent could still rewrite a protected test file while the check was running, and host secrets could leak into the next rung's prompt.</li>
+      </ul>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 218" role="img" aria-labelledby="svg3-title svg3-desc">
+        <title id="svg3-title">Timeline of the two adversarial review rounds and final state</title>
+        <desc id="svg3-desc">Three-step horizontal timeline. Review 1 found shared git folder bypass, unsandboxed check, quota error misclassified as model failure, and leftover processes. Review 2 found writable protected test file during check and secret leakage into next rung prompt. Final state passes 21 unit tests and 104 integration tests with read-only tests, private home, env allow-list, and secret redaction.</desc>
+        <line x1="40" y1="26" x2="640" y2="26" stroke="var(--border)" stroke-width="2"/>
+
+        <circle cx="115" cy="26" r="8" fill="var(--danger)"/>
+        <circle cx="340" cy="26" r="8" fill="var(--warn)"/>
+        <circle cx="565" cy="26" r="8" fill="var(--accent)"/>
+
+        <rect x="14" y="46" width="204" height="160" rx="8" fill="var(--surface-2)" stroke="var(--danger)" stroke-width="1.5"/>
+        <text x="26" y="68" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--danger)">REVIEW 1 (BROKE V1)</text>
+        <text x="26" y="90" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Shared .git folder let agent</text>
+        <text x="34" y="106" font-family="var(--font-sans)" font-size="12" fill="var(--text)">swap checked code</text>
+        <text x="26" y="126" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Check ran unsandboxed</text>
+        <text x="26" y="146" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Quota error logged as fail</text>
+        <text x="26" y="166" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Leftover processes lived</text>
+
+        <rect x="238" y="46" width="204" height="160" rx="8" fill="var(--surface-2)" stroke="var(--warn)" stroke-width="1.5"/>
+        <text x="250" y="68" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--warn)">REVIEW 2 (BROKE V2)</text>
+        <text x="250" y="92" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Agent could rewrite a</text>
+        <text x="258" y="108" font-family="var(--font-sans)" font-size="12" fill="var(--text)">protected test file during</text>
+        <text x="258" y="124" font-family="var(--font-sans)" font-size="12" fill="var(--text)">the check</text>
+        <text x="250" y="148" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Host secrets could leak</text>
+        <text x="258" y="164" font-family="var(--font-sans)" font-size="12" fill="var(--text)">into next rung's prompt</text>
+
+        <rect x="462" y="46" width="204" height="160" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="474" y="68" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent)">FINAL STATE</text>
+        <text x="474" y="92" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• 21 unit + 104 integration</text>
+        <text x="482" y="108" font-family="var(--font-sans)" font-size="12" fill="var(--text)">tests pass</text>
+        <text x="474" y="130" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Protected files read-only</text>
+        <text x="474" y="150" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Private home + env list</text>
+        <text x="474" y="170" font-family="var(--font-sans)" font-size="12" fill="var(--text)">• Secrets redacted upward</text>
+      </svg>
+      <figcaption><strong>Figure 3.</strong> Timeline of the two independent review rounds and the hardened state after both rounds were fixed.</figcaption>
+    </figure>
+
+    <h2>Why this matters for cost</h2>
+    <p>A frontier agent is priced per token. Most routine chores—a rename, a small fix, a log question—do not need one. The ladder turns "do we trust the small model?" into "did the check pass?", which a machine can answer.</p>
+
+    <h2>Known limits we publish</h2>
+    <ul>
+      <li>Code that the check itself imports can still force a pass.</li>
+      <li>A fully detached background process can outlive the check.</li>
+      <li>Every passing branch still gets a review before it is merged.</li>
+    </ul>
+
+    <h2>Takeaways for a team</h2>
+    <ol>
+      <li>The author of a change must not be the judge of it, and must not be able to edit the judge.</li>
+      <li>Have a second model attack the checker before you rely on it. Ours failed twice.</li>
+      <li>Record every attempt. Failures of the cheap rung are the most valuable training data you will ever get.</li>
+    </ol>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>Internal build records, two adversarial review rounds, and our 125-test verification suite (21 unit tests and 104 integration tests) at CloudAGI.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span>Built and tested by CloudAGI — learn more at <a href="https://cloudagi.ai">cloudagi.ai</a>.</span>
+    <a href="03-telugu-asr.html">Next: Note 03, Telugu speech recognition →</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  function currentTheme() {
+    var attr = root.getAttribute("data-theme");
+    if (attr) return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function updateLabel() {
+    btn.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode";
+  }
+  btn.addEventListener("click", function() {
+    root.setAttribute("data-theme", currentTheme() === "dark" ? "light" : "dark");
+    updateLabel();
+  });
+  updateLabel();
+})();
+</script>
+</body>
+</html>
