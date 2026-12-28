@@ -32,6 +32,10 @@ Quotes from product sites were taken on 21 December 2026; follow the source link
   Source: arya
 - **founder-name**: The founder is Arya Teja Rudraraju, an agentic engineer in Hyderabad, India, who also founded LeSearch AI.
   Source: https://github.com/aryateja2106
+- **founder-links**: The founder's public pages are github.com/aryateja2106, x.com/r_aryateja and www.aryateja.com, as listed on the GitHub profile.
+  Source: https://github.com/aryateja2106
+- **resources-source**: GitHub Awesome (githubawesome.com) is one of the places we look for new tools.
+  Source: arya
 - **company-today**: CloudAGI is one person today, the founder, helping a handful of clients bring AI into their business and operations.
   Source: arya
 - **model-yc**: CloudAGI is an AI-native service company in Y Combinator's sense: companies that don't sell a tool to help you do the work: they just do the work.
