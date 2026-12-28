@@ -6,6 +6,11 @@ import path from "node:path";
 const root = path.join(import.meta.dir, "..", "out");
 const port = Number(process.env.PORT ?? 3000);
 
+// The same response headers Vercel adds, read from the root vercel.json.
+const { headers: rules = [] } = await Bun.file(
+  path.join(import.meta.dir, "..", "..", "..", "vercel.json"),
+).json();
+
 function resolve(urlPath) {
   const clean = decodeURIComponent(urlPath).replace(/\/+$/, "") || "/";
   const rel = clean.slice(1);
@@ -26,9 +31,14 @@ Bun.serve({
     const headers = { "content-type": file.type };
     if (found?.includes("/_next/static/"))
       headers["cache-control"] = "public, max-age=31536000, immutable";
+    const { pathname } = new URL(req.url);
+    for (const rule of rules) {
+      if (!new RegExp(`^${rule.source}$`).test(pathname)) continue;
+      for (const h of rule.headers) headers[h.key.toLowerCase()] = h.value;
+    }
     let body = file;
     if (
-      /text|javascript|json|svg|xml/.test(file.type) &&
+      /text|javascript|json|svg|xml|wasm/.test(file.type) &&
       (req.headers.get("accept-encoding") ?? "").includes("gzip")
     ) {
       body = Bun.gzipSync(new Uint8Array(await file.arrayBuffer()));

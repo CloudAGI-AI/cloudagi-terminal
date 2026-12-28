@@ -8,6 +8,7 @@ Quotes from product sites were taken on 21 December 2026; follow the source link
 - `brief`: CloudAGI's own brief for this site and its update of 21 December 2026 (internal).
 - `arya`: what the founder told us for this site on 22 and 28 December 2026 (internal).
 - `rules`: CloudAGI's working rules for its agents, set up in December 2026 (internal).
+- `test`: tests of the /lab terminal on 28 December 2026, in Chrome on a Mac, against a local server sending the same headers.
 - `notes`: the published notes on /notes, with their fact sheets in the site's source.
 
 ## Company
@@ -135,3 +136,26 @@ Quotes from product sites were taken on 21 December 2026; follow the source link
   Source: notes
 - **n03-figures**: "18.2% WER / 12.3% lexical", "4.9% CER (120M)", "87.0% vs 98.7% amounts".
   Source: notes
+
+## The lab
+
+- **lab-linux**: /lab runs a real Linux kernel, version 7.3.8, built to WebAssembly by the unkernel project, inside the visitor's browser tab.
+  Source: test
+- **lab-download**: Pressing Start downloads about 5.6 MB from this site, compressed. Nothing for the machine is downloaded before that.
+  Source: test
+- **lab-local**: Commands run in the visitor's browser. No server of ours runs them. The page needs no login or key and has no analytics.
+  Source: test
+- **lab-network**: The machine has only a loopback interface; the network is off. unkernel can reach the internet from a browser only through a relay (a Wisp proxy or Tailscale's relays), which we do not use.
+  Source: test
+- **lab-fresh**: Nothing in the machine is saved; a reset or a reload gives a fresh one.
+  Source: test
+- **lab-tools**: The machine is unkernel's base shell with BusyBox 1.37.0 tools. It has no package manager and no Python.
+  Source: test
+- **lab-keys**: In the terminal, Tab completes a name and Shift and Tab moves focus out.
+  Source: test
+- **lab-jspi**: The machine needs WebAssembly JSPI in the browser.
+  Source: https://github.com/pithings/unkernel
+- **lab-practice**: The practice shell is just-bash, a shell written in JavaScript. It is not Linux.
+  Source: https://github.com/vercel-labs/just-bash
+- **lab-licence**: The Linux kernel and BusyBox are under GPL-2.0.
+  Source: https://github.com/pithings/unkernel/blob/8c60aa603a3e57e385b2abc7217702faf9a6cf81/THIRD-PARTY.md

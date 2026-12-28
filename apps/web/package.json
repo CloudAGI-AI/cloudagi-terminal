@@ -5,7 +5,7 @@
   "description": "cloudagi.ai: the CloudAGI company site.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/copy-vm.mjs && next build",
     "start": "bun scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
@@ -13,10 +13,14 @@
     "lighthouse": "bash scripts/lighthouse.sh"
   },
   "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
     "geist": "1.10.0",
+    "just-bash": "3.6.5",
     "next": "15.5.31",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "unkernel": "0.3.0-261211-8c60aa6"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

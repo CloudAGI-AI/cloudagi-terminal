@@ -874,3 +874,63 @@ ol.three li:last-child {
     transition: none !important;
   }
 }
+
+/* /lab: the terminal is the board, so it takes the dark machine colour. */
+.lab {
+  display: grid;
+  gap: 14px;
+  padding-block: 8px 32px;
+}
+.lab p {
+  margin: 0;
+}
+.lab .btn {
+  cursor: pointer;
+}
+.lab button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lab-status {
+  font-weight: 700;
+}
+.lab-failed {
+  border-left: 6px solid var(--signal);
+  padding-left: 12px;
+}
+.lab-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lab-commands legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.lab-commands button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.lab-screen {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.lab-screen:focus-within {
+  outline: 3px solid var(--signal);
+}
+.lab-term {
+  height: min(60vh, 520px);
+  min-height: 320px;
+}
