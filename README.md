@@ -9,7 +9,7 @@ This is the source of [cloudagi.ai](https://cloudagi.ai), the website of CloudAG
 ## Worth a look
 
 - **[A Linux computer inside your browser](https://cloudagi.ai/lab).** Press Start and type. It runs on your own device. ([code](apps/web/src/components/lab.tsx))
-- **[Free AI tools for a business](https://cloudagi.ai/resources).** Open projects, each with its licence and last update date.
+- **[Free AI tools for a business](https://cloudagi.ai/resources).** Open source and source-available projects, with licence details and the last update date.
 - **[Test notes](https://cloudagi.ai/notes).** What we measured, including what did not work.
 - **[The facts behind the site](https://cloudagi.ai/facts).** Every claim points to a source. A test fails if a page shows a number that is not in the list.
 
@@ -30,7 +30,7 @@ The site is in [`apps/web`](apps/web): Next.js, exported as plain static files. 
 
 ## How we got here
 
-CloudAGI did not start as an agency. It started as a marketplace for AI agents, built across a run of hackathons in 2026, some of them in San Francisco.
+CloudAGI did not start as an agency. It started as a marketplace for AI agents, built at hackathons in 2026, while the founder was in San Francisco.
 
 | When | What we built |
 | --- | --- |

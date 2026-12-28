@@ -36,7 +36,7 @@ cloudagi-website/
 # Install deps
 bun install
 
-# Typecheck all workspaces
+# Typecheck the website and the server
 bun run typecheck
 
 # Lint
