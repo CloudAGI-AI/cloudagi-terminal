@@ -1,4 +1,4 @@
-import { home, reach, site } from "../content/site";
+import { founder, home, reach, site } from "../content/site";
 import { NOTES } from "./notes";
 import { checked } from "./tools";
 
@@ -19,6 +19,12 @@ export const company = {
       description: site.description.text,
       email: reach.email,
       telephone: reach.phone.text,
+      founder: {
+        "@type": "Person",
+        name: founder.name,
+        url: `${site.url}/about`,
+        sameAs: founder.links.map((l) => l.href),
+      },
       address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
     },
     {
@@ -46,6 +52,7 @@ export const homePage = {
 /** Pages in the sitemap. A date is given only where we know it. */
 export const pages: readonly { path: string; changed?: string }[] = [
   { path: "/", changed: wordsChanged },
+  { path: "/about", changed: wordsChanged },
   { path: "/work" },
   { path: "/resources", changed: checked },
   { path: "/notes" },
@@ -74,6 +81,7 @@ export function llmsText(): string {
     ["## Common questions", ...home.faq.map((f) => `- ${f.q} ${f.a.text}`)].join("\n"),
     [
       "## Contact and sources",
+      `- [About](${site.url}/about): ${founder.name}, founder`,
       `- [Contact](${site.url}/contact): WhatsApp ${reach.phone.text}, email ${reach.email}`,
       `- [Free tools](${site.url}/resources): AI tools for a business, with licence and last update date`,
       `- [Facts](${site.url}/facts): the source behind every claim on this site`,

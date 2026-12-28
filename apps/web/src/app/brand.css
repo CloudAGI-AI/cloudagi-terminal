@@ -637,6 +637,18 @@ ol.three li:last-child {
   margin-bottom: 32px;
 }
 
+/* Founder */
+.founder-photo {
+  display: block;
+  width: min(100%, 330px);
+  height: auto;
+  border-radius: 12px;
+}
+.founder-row {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
 /* Inner pages */
 .page-head {
   padding: clamp(36px, 5vw, 72px) 0 8px;
@@ -646,6 +658,12 @@ ol.three li:last-child {
   letter-spacing: -0.012em;
   max-width: 11em;
   margin-bottom: 22px;
+}
+.about-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px 72px;
+  align-items: end;
 }
 .page-head .go {
   margin-top: 28px;
@@ -762,6 +780,8 @@ ol.three li:last-child {
 }
 
 @media (max-width: 900px) {
+  .founder-row,
+  .about-head,
   .top .wrap,
   .split,
   .jobs li {

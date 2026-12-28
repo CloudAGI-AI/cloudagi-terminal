@@ -1,5 +1,6 @@
 import { Board } from "@/components/board";
-import { home, reach, whatsapp } from "@/content/site";
+import { FounderPhoto } from "@/components/founder";
+import { founder, home, reach, whatsapp } from "@/content/site";
 import { homePage } from "@/lib/about";
 import { tools } from "@/lib/tools";
 import Link from "next/link";
@@ -72,6 +73,19 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="sec dark" aria-labelledby="who-h">
+        <div className="wrap split founder-row">
+          <FounderPhoto />
+          <div>
+            <h2 id="who-h">{founder.title}</h2>
+            <p className="intro">{founder.who.text}</p>
+            <Link className="btn" href="/about">
+              More about Arya
+            </Link>
+          </div>
         </div>
       </section>
 

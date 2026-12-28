@@ -383,9 +383,42 @@ export const meta = {
     "ls-company",
   ),
   contact: c("Message CloudAGI on WhatsApp or by email.", "company-whatsapp", "company-contact"),
+  about: c(
+    "Arya Teja Rudraraju founded CloudAGI, a one-person, AI-native agency in Hyderabad, India.",
+    "founder-name",
+    "company-what",
+    "company-legal",
+  ),
 };
 
 export const contact = {
   lead: c("Send one message. You reach the founder.", "company-today"),
   company: c("CloudAGI Technologies Private Limited, Hyderabad, India.", "company-legal"),
+};
+
+export const founder = {
+  name: "Arya Teja Rudraraju",
+  title: "You deal with me. Not a sales team.",
+  who: c(
+    "I’m Arya Teja Rudraraju, the founder. CloudAGI is one person today: me, with AI agents that plan, build and check.",
+    "founder-name",
+    "company-today",
+    "how-split",
+  ),
+  also: c(
+    "I’m an agentic engineer in Hyderabad, India. I also founded LeSearch AI, a separate US company.",
+    "founder-name",
+    "ls-company",
+  ),
+  promise: c(
+    "In our own work, a person says yes before a payment, a release or a delete. That person is me.",
+    "how-person",
+    "company-today",
+  ),
+  photo: "Arya Teja Rudraraju outdoors in a black jacket and sunglasses, with snowy hills behind.",
+  links: [
+    { label: "GitHub", href: "https://github.com/aryateja2106" },
+    { label: "X", href: "https://x.com/r_aryateja" },
+    { label: "aryateja.com", href: "https://www.aryateja.com" },
+  ] satisfies LinkOut[],
 };

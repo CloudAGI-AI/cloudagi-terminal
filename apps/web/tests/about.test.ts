@@ -24,8 +24,9 @@ describe("what machines read", () => {
     expect(own.filter((p) => !paths.has(p ?? ""))).toEqual([]);
   });
 
-  it("company data claims no reviews, ratings or social profiles", () => {
-    expect(JSON.stringify(company)).not.toMatch(/review|rating|sameAs|streetAddress/i);
+  it("company data claims no reviews, ratings, company profiles or street address", () => {
+    expect(JSON.stringify(company)).not.toMatch(/review|rating|streetAddress/i);
+    expect(company["@graph"].filter((x) => "sameAs" in x)).toEqual([]);
   });
 
   it.skipIf(!existsSync(out) && process.env.REQUIRE_BUILD !== "1")(

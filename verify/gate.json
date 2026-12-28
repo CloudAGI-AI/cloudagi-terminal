@@ -1,0 +1,23 @@
+{
+  "base": "origin/main",
+  "critical": [],
+  "checks": [
+    {
+      "id": "install",
+      "run": "bun install --frozen-lockfile"
+    },
+    {
+      "id": "types",
+      "run": "cd apps/web && bun run typecheck"
+    },
+    {
+      "id": "lint",
+      "run": "bunx biome check apps/web"
+    },
+    {
+      "id": "build-and-tests",
+      "run": "cd apps/web && bun run build && REQUIRE_BUILD=1 bun run test",
+      "slow": true
+    }
+  ]
+}
