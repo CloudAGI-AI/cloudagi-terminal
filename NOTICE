@@ -1,0 +1,9 @@
+CloudAGI website
+Copyright 2026 CloudAGI AI
+
+Licensed under the Apache License, Version 2.0 (see LICENSE), except:
+
+- The CloudAGI name and logo, and the founder's photo, are not licensed for reuse.
+- The fonts in apps/web/src/app/fonts are under the SIL Open Font License; the texts are beside them.
+- The Linux machine at cloudagi.ai/lab comes from the unkernel package. Its kernel and BusyBox are under
+  GPL-2.0. Licence texts and source links are on that page.

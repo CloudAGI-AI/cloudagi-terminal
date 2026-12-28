@@ -320,3 +320,11 @@ describe("InjectionFlagSchema shape", () => {
     expect(InjectionFlagSchema.safeParse(flag).success).toBe(false);
   });
 });
+
+describe("hidden characters", () => {
+  it.each(["200B", "200C", "200D", "00AD", "FEFF", "2060", "180E"])("flags U+%s", (hex) => {
+    const hidden = String.fromCodePoint(Number.parseInt(hex, 16));
+    const rules = scanInjectionFlags(`pay${hidden}ment`).map((f) => f.rule);
+    expect(rules).toContain("obfuscation");
+  });
+});

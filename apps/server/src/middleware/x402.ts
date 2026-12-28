@@ -35,7 +35,7 @@ const REPLAY_WINDOW_MS = 5 * 60 * 1_000;
  * DEV DEFAULT: a well-formed devnet address — replace with real treasury in prod.
  */
 const PAYMENT_RECEIVER =
-  (process.env["PAYMENT_RECEIVER"] as string | undefined) ??
+  (process.env.PAYMENT_RECEIVER as string | undefined) ??
   "9xDR7CeHZiDv3PivpLhHAp5p7KmdQnJZZbH1FYKRB1Zk";
 
 /** Default cost per invocation in lamports (0.001 SOL). */
@@ -169,7 +169,7 @@ function isValidNonceFormat(nonce: string): boolean {
 // ---------------------------------------------------------------------------
 
 function jsonResponse(
-  c: Context,
+  _c: Context,
   status: number,
   body: unknown,
   extraHeaders?: Record<string, string>,

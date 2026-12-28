@@ -180,7 +180,7 @@ describe("serveAgent — HTTP server (RED)", () => {
     // After close, any attempt to connect should fail.
     const connectAfterClose = (): Promise<void> =>
       new Promise((_, reject) => {
-        import("net")
+        import("node:net")
           .then(({ createConnection }) => {
             const sock = createConnection({ port, host: "127.0.0.1" });
             sock.once("error", reject);

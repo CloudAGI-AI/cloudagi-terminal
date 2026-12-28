@@ -2,7 +2,14 @@
   "$schema": "https://biomejs.dev/schemas/1.9.0/schema.json",
   "files": {
     "include": ["apps/**", "packages/**"],
-    "ignore": ["**/dist/**", "**/build/**", "**/.next/**", "**/out/**", "**/target/**", "**/public/lab-vm/**"]
+    "ignore": [
+      "**/dist/**",
+      "**/build/**",
+      "**/.next/**",
+      "**/out/**",
+      "**/target/**",
+      "**/public/lab-vm/**"
+    ]
   },
   "formatter": {
     "enabled": true,

@@ -83,10 +83,10 @@ describe("requestLogger middleware — basic request logging", () => {
       .filter(Boolean);
     expect(jsonLines.length).toBeGreaterThanOrEqual(1);
     const entry = jsonLines[0] as Record<string, unknown>;
-    expect(entry["method"]).toBe("GET");
-    expect(entry["path"]).toBe("/test");
-    expect(entry["status"]).toBe(200);
-    expect(typeof entry["durationMs"]).toBe("number");
+    expect(entry.method).toBe("GET");
+    expect(entry.path).toBe("/test");
+    expect(entry.status).toBe(200);
+    expect(typeof entry.durationMs).toBe("number");
   });
 
   // RED: must log 5xx responses at error level
@@ -102,9 +102,9 @@ describe("requestLogger middleware — basic request logging", () => {
         }
       })
       .filter(Boolean) as Array<Record<string, unknown>>;
-    const errorEntry = jsonLines.find((e) => e["status"] === 500);
+    const errorEntry = jsonLines.find((e) => e.status === 500);
     expect(errorEntry).toBeDefined();
-    expect(errorEntry?.["level"]).toBe("error");
+    expect(errorEntry?.level).toBe("error");
   });
 });
 

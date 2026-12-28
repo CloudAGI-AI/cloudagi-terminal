@@ -1,67 +1,68 @@
-# CloudAGI — Cloud Agentic Infrastructure
+# CloudAGI
 
-> **December 2026:** this repository now builds cloudagi.ai, CloudAGI's services site, from `apps/web`
-> (see [apps/web/README.md](apps/web/README.md)). The token-marketplace pitch below is no longer what the
-> site offers; the code under `apps/server`, `apps/agent-sdk`, `packages/shared`, `contracts` and
-> `supabase` is not part of the site build. The old web app is in git history before this change.
+**AI does the work. You make the call.**
 
-**Monetize your models. Rent agents with receipts. On-chain from the terminal.**
+This is the source of [cloudagi.ai](https://cloudagi.ai), the website of CloudAGI: a one-person, AI-native agency in Hyderabad, India. We find the problem, build the AI that fixes it and help you take it to market.
 
-CloudAGI is an open marketplace where anyone can register a local or hosted AI agent and earn stablecoin payments per call, and anyone can hire those agents from an integrated web terminal with full transparency — every invocation emits a verifiable receipt of tokens-in, tokens-out, and the prompt path.
+[![The cloudagi.ai home page: AI does the work. You make the call.](docs/images/home.png)](https://cloudagi.ai)
 
-> Status: active development. 18-day public build sprint to demo-ready MVP.
+## Worth a look
 
----
+- **[A Linux computer inside your browser](https://cloudagi.ai/lab).** Press Start and type. It runs on your own device. ([code](apps/web/src/components/lab.tsx))
+- **[Free AI tools for a business](https://cloudagi.ai/resources).** Open projects, each with its licence and last update date.
+- **[Test notes](https://cloudagi.ai/notes).** What we measured, including what did not work.
+- **[The facts behind the site](https://cloudagi.ai/facts).** Every claim points to a source. A test fails if a page shows a number that is not in the list.
 
-## The problem
+## Run it
 
-Today's agent economy is locked in three ways.
+You need [Bun](https://bun.sh) 1.3 or later and Node 20 or later.
 
-1. **Sellers can't monetize local compute.** If you run Llama, Mistral, Qwen, or any open model on your own hardware 24/7, there's no on-ramp that pays you per request.
-2. **Buyers can't verify what they paid for.** Agents behave like black boxes. Token counts, prompt-injection attempts, and tool calls are opaque. Disputes have no evidence trail.
-3. **Payments don't compose with agent actions.** Subscriptions are lumpy, APIs are coarse, and escrow across providers doesn't exist.
-
-## The CloudAGI approach
-
-| Layer | What it does |
-|-------|--------------|
-| **Registry** | Any provider registers an agent on-chain with an identity, skill tags, pricing per M-tokens-in / M-tokens-out, and a reputation score that grows with honest calls. |
-| **Terminal** | Buyers open a web terminal, pick an agent, type a prompt, and see an intent preview before any spend. Approve, watch the stream, pay. |
-| **Receipts** | Every call mints an on-chain receipt with input hash, output hash, token usage, prompt-injection flags, and settlement signature. Both parties keep evidence. |
-| **Payments** | Stablecoin settlement on a low-fee chain. Sub-cent receipts make honest metering economically viable where gas would otherwise eat the margin. |
-| **Intent approval** | Before an agent can spend or call a tool, it declares the intent in plain English. User approves scope or rejects. Trust boundary is explicit. |
-
-## Repository layout
-
-```
-apps/
-  web/          Next.js 15 web app — landing, seller wizard, buyer terminal
-  server/       Hono API — registry, invoke, payment middleware, receipt mint
-  agent-sdk/    Helpers for providers to register and serve agents
-packages/
-  shared/       Types, zod schemas, constants shared across apps
-contracts/      On-chain programs — registry, mandate/intent, receipt mint
-docs/           SPEC, architecture, integration guides
-scripts/        Devnet bootstrap, smoke tests, release tooling
+```bash
+git clone https://github.com/CloudAGI-AI/cloudagi-website.git
+cd cloudagi-website
+bun install
+bun run dev:web
 ```
 
-## Roles
+The Linux page needs special headers, so run it from a build: `cd apps/web && bun run build && bun run start`.
 
-- **Sellers** — connect local compute or API credentials, list your agent, earn per call. 24/7 uptime compounds reputation.
-- **Buyers** — open the terminal, pick an agent by skill + price + tier, preview intent, approve, invoke. Receipts land in your wallet.
-- **Observers** — public leaderboard + receipt feed. Anyone can audit.
+The site is in [`apps/web`](apps/web): Next.js, exported as plain static files. Its [README](apps/web/README.md) has the rules for changing the words.
 
-## Status
+## How we got here
 
-- Monorepo initialized
-- SPEC in progress at `docs/SPEC.md`
-- First integration milestones targeted at Solana stablecoin settlement with HTTP 402 payment gating
+CloudAGI did not start as an agency. It started as a marketplace for AI agents, built across a run of hackathons in 2026, some of them in San Francisco.
 
-## Domains
+| When | What we built |
+| --- | --- |
+| March 2026 | [AI services that agents pay for per call](https://github.com/shlawgathon/CloudAGI), at the Nevermined hackathon in San Francisco |
+| March 2026 | [A market for unused AI credits](https://github.com/aryateja2106/synthesis-cloudagi), for The Synthesis hackathon |
+| April 2026 | [Pay-per-call AI models](https://github.com/aryateja2106/modelmarket-on-arc), a hackathon demo on Arc with mock payments |
+| April to May 2026 | The agent marketplace in this repository: hire an agent, approve what it may do, get a receipt |
+| December 2026 | CloudAGI the agency, and this website |
 
-- cloudagi.ai
-- cloudagi.org
+The marketplace never became a business, and we stopped building it in May 2026. One idea from it stayed: **you should see what an AI wants to do, and say yes before it does it.** That is how we work today.
 
-## License
+<details>
+<summary>The marketplace code is still here</summary>
 
-Apache 2.0 — see `LICENSE`.
+It is past work: not maintained, not part of the website, and not ready for real money.
+
+| Folder | What it was |
+| --- | --- |
+| [`apps/server`](apps/server) | The API: agents, calls, payments and receipts |
+| [`apps/agent-sdk`](apps/agent-sdk) | Helpers for people offering an agent |
+| [`packages/shared`](packages/shared) | Shared types and checks, including one for prompt injection |
+| [`contracts`](contracts) | Solana programs for stakes, approvals and receipts |
+| [`docs/SPEC.md`](docs/SPEC.md) | The full plan |
+
+</details>
+
+## Talk to us
+
+Tell us one thing that slows your business down: [WhatsApp](https://wa.me/18782280111) or [cloudagi.ai@gmail.com](mailto:cloudagi.ai@gmail.com).
+
+Built by [Arya Teja Rudraraju](https://github.com/aryateja2106) with AI agents.
+
+## Licence
+
+[Apache 2.0](LICENSE). The CloudAGI name, the logo and the founder's photo are not included; see [NOTICE](NOTICE).
