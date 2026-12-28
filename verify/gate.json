@@ -7,16 +7,12 @@
       "run": "bun install --frozen-lockfile"
     },
     {
-      "id": "types",
-      "run": "cd apps/web && bun run typecheck"
-    },
-    {
       "id": "lint",
       "run": "bunx biome check apps/web"
     },
     {
-      "id": "build-and-tests",
-      "run": "cd apps/web && bun run build && REQUIRE_BUILD=1 bun run test",
+      "id": "build-types-tests",
+      "run": "cd apps/web && bun run build && bun run typecheck && REQUIRE_BUILD=1 bun run test",
       "slow": true
     }
   ]
