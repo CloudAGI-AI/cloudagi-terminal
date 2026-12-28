@@ -118,7 +118,12 @@ export function Board() {
       alt.hidden = false;
       alt.focus({ preventScroll: true });
     };
-    alt.onclick = () => run(alt.textContent !== "Send it back");
+    alt.onclick = async () => {
+      // The button hides while the bill moves: keep the keyboard here, then offer the decision.
+      say.focus({ preventScroll: true });
+      await run(alt.textContent !== "Send it back");
+      if (!dead && document.activeElement === say) decide.focus({ preventScroll: true });
+    };
 
     let seen: IntersectionObserver | undefined;
     if (calm) {
@@ -159,7 +164,7 @@ export function Board() {
       <div className="wrap say">
         <div>
           <p className="tag">Example: a supplier bill</p>
-          <output>{SAY.wait}</output>
+          <output tabIndex={-1}>{SAY.wait}</output>
         </div>
         <button type="button" className="btn btn-quiet alt">
           Send it back

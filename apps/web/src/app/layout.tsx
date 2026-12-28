@@ -77,6 +77,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
             <ul>
               <li>
+                <Link href="/about">About</Link>
+              </li>
+              <li>
                 <Link href="/contact">Contact</Link>
               </li>
               <li>
@@ -84,6 +87,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </li>
               <li>
                 <Link href="/notes">Notes</Link>
+              </li>
+              <li>
+                <a href="/lab">Linux in your browser</a>
               </li>
               <li>
                 <Link href="/facts">Facts behind this site</Link>

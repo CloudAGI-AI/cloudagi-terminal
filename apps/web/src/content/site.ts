@@ -387,6 +387,12 @@ export const meta = {
     "ls-company",
   ),
   contact: c("Message CloudAGI on WhatsApp or by email.", "company-whatsapp", "company-contact"),
+  about: c(
+    "Arya Teja Rudraraju founded CloudAGI, a one-person, AI-native agency in Hyderabad, India.",
+    "founder-name",
+    "company-what",
+    "company-legal",
+  ),
 };
 
 export const contact = {
@@ -397,8 +403,12 @@ export const contact = {
 /** /lab: a Linux machine in the visitor's own tab. Every claim there was tested or is sourced. */
 export const lab = {
   intro: {
-    text: "Press Start and type into a real Linux machine. It runs inside your own browser tab.",
-    facts: ["lab-linux"],
+    text: "Press Start, then type. This is a real Linux machine, and it runs on your own device.",
+    facts: ["lab-linux", "lab-local"],
+  },
+  teaser: {
+    text: "For the curious: a real Linux machine that starts inside your browser tab. No login, and nothing to install.",
+    facts: ["lab-linux", "lab-local"],
   },
   size: {
     text: "Start downloads about 5.6 MB from this site. Nothing for the machine is downloaded before that.",
@@ -485,3 +495,30 @@ export const lab = {
     { label: "just-bash Apache licence", file: "just-bash-Apache-2.0.txt" },
   ],
 } as const;
+
+export const founder = {
+  name: "Arya Teja Rudraraju",
+  title: "You deal with me. Not a sales team.",
+  who: c(
+    "I’m Arya Teja Rudraraju, the founder. CloudAGI is one person today: me, with AI agents that plan, build and check.",
+    "founder-name",
+    "company-today",
+    "how-split",
+  ),
+  also: c(
+    "I’m an agentic engineer in Hyderabad, India. I also founded LeSearch AI, a separate US company.",
+    "founder-name",
+    "ls-company",
+  ),
+  promise: c(
+    "In our own work, a person says yes before a payment, a release or a delete. That person is me.",
+    "how-person",
+    "company-today",
+  ),
+  photo: "Arya Teja Rudraraju outdoors in a black jacket and sunglasses, with snowy hills behind.",
+  links: [
+    { label: "GitHub", href: "https://github.com/aryateja2106" },
+    { label: "X", href: "https://x.com/r_aryateja" },
+    { label: "aryateja.com", href: "https://www.aryateja.com" },
+  ] satisfies LinkOut[],
+};

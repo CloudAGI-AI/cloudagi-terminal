@@ -13,7 +13,8 @@ export const NOTES: readonly NoteMeta[] = [
 export const NOTES_DIR = path.join(process.env.SITE_ROOT ?? process.cwd(), "content", "notes");
 
 // Notes are our own static pages; refuse anything that would run code if one ever slipped in.
-const UNSAFE = /<script|<iframe|<object|<embed|\son[a-z]+\s*=|javascript:/i;
+export const UNSAFE =
+  /<script|<\/style|<iframe|<object|<embed|[\s/"']on[a-z]+\s*=|javascript:|vbscript:|data:text\/html/i;
 
 const LINKS: Record<string, string> = {
   "index.html": "/notes",

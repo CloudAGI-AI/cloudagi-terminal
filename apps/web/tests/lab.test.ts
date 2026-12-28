@@ -29,6 +29,16 @@ const headersFor = (url: string) =>
       .flatMap((r) => r.headers.map((h) => [h.key, h.value])),
   );
 
+describe("links to /lab", () => {
+  it("are plain links, because a soft page change would skip the headers it needs", () => {
+    for (const f of ["src/app/page.tsx", "src/app/layout.tsx"]) {
+      const code = readFileSync(path.join(process.env.SITE_ROOT ?? ".", f), "utf8");
+      expect(code).toContain('href="/lab"');
+      expect(code).not.toMatch(/<Link[^>]*href="\/lab"/);
+    }
+  });
+});
+
 describe("/lab headers", () => {
   it("isolates the page and lets its files load inside it", () => {
     expect(headersFor("/lab")).toEqual({

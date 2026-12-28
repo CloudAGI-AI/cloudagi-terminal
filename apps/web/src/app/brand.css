@@ -73,7 +73,8 @@ h3 {
   outline: 3px solid var(--ink);
 }
 .board :focus-visible,
-.dark :focus-visible {
+.dark :focus-visible,
+.site-footer :focus-visible {
   outline-color: var(--white);
 }
 
@@ -637,6 +638,40 @@ ol.three li:last-child {
   margin-bottom: 32px;
 }
 
+/* Founder */
+.founder-photo {
+  display: block;
+  width: min(100%, 330px);
+  height: auto;
+  border-radius: 12px;
+}
+.founder-row {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+/* Lab teaser: what the machine prints */
+.shot {
+  margin: 0;
+  padding: clamp(20px, 2.6vw, 36px);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--chalk);
+  font: 400 clamp(16px, 1.5vw, 20px) / 1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-line;
+}
+.shot b {
+  color: var(--amber);
+  font-weight: 400;
+}
+.shot i {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--amber);
+  vertical-align: text-bottom;
+}
+
 /* Inner pages */
 .page-head {
   padding: clamp(36px, 5vw, 72px) 0 8px;
@@ -646,6 +681,12 @@ ol.three li:last-child {
   letter-spacing: -0.012em;
   max-width: 11em;
   margin-bottom: 22px;
+}
+.about-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px 72px;
+  align-items: end;
 }
 .page-head .go {
   margin-top: 28px;
@@ -762,6 +803,8 @@ ol.three li:last-child {
 }
 
 @media (max-width: 900px) {
+  .founder-row,
+  .about-head,
   .top .wrap,
   .split,
   .jobs li {

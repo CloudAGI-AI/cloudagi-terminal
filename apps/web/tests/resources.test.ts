@@ -1,7 +1,7 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { lightOnly } from "../src/lib/notes";
+import { UNSAFE, lightOnly } from "../src/lib/notes";
 import { checked, licence, tools } from "../src/lib/tools";
 
 const src = path.resolve(import.meta.dirname, "../src");
@@ -16,7 +16,7 @@ describe("free tools", () => {
     expect(t.repo).toMatch(/^[\w.-]+\/[\w.-]+$/);
     expect(t.stars).toBeGreaterThan(1000);
     expect(t.what.length).toBeGreaterThan(20);
-    expect(licence(t.license)).toBeTruthy();
+    expect(t.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
   it("tells the reader to check an unknown licence", () => {
     expect(licence(null)).toContain("read it");
@@ -29,8 +29,15 @@ describe("site rules", () => {
       "a{b:c}e{f:g}",
     );
   });
+  it.each(["<svg/onload=x>", "<img src=''onerror=x>", "a{}</style><b>", "vbscript:x"])(
+    "refuses a note with %s",
+    (bad) => expect(UNSAFE.test(bad)).toBe(true),
+  );
   it("has no TODO left on a public page", () => {
-    for (const f of ["layout.tsx", "page.tsx", "contact/page.tsx", "join/page.tsx"])
-      expect(readFileSync(path.join(src, "app", f), "utf8")).not.toMatch(/<Todo|TODO-ARYA/);
+    const files = readdirSync(path.join(src, "app"), { recursive: true, encoding: "utf8" });
+    const shown = files.filter((f) => f.endsWith(".tsx"));
+    expect(shown.length).toBeGreaterThan(8);
+    for (const f of shown)
+      expect(readFileSync(path.join(src, "app", f), "utf8"), f).not.toMatch(/<Todo|TODO-ARYA/);
   });
 });

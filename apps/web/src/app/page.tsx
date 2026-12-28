@@ -1,5 +1,6 @@
 import { Board } from "@/components/board";
-import { home, reach, whatsapp } from "@/content/site";
+import { FounderPhoto } from "@/components/founder";
+import { founder, home, lab, reach, whatsapp } from "@/content/site";
 import { homePage } from "@/lib/about";
 import { tools } from "@/lib/tools";
 import Link from "next/link";
@@ -75,6 +76,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sec dark" aria-labelledby="who-h">
+        <div className="wrap split founder-row">
+          <FounderPhoto />
+          <div>
+            <h2 id="who-h">{founder.title}</h2>
+            <p className="intro">{founder.who.text}</p>
+            <Link className="btn" href="/about">
+              More about Arya
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="sec lines" aria-labelledby="built-h">
         <div className="wrap">
           <h2 id="built-h">We build our own, too</h2>
@@ -110,6 +124,24 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="lab-h">
+        <div className="wrap split">
+          <div>
+            <h2 id="lab-h">Like computers? Here’s one.</h2>
+            <p className="intro">{lab.teaser.text}</p>
+            {/* A plain link: the page needs its own security headers, which only a full load brings. */}
+            <a className="btn" href="/lab">
+              Start the machine
+            </a>
+          </div>
+          <pre className="shot" aria-hidden="true">
+            <b>base ~ #</b> uname{"\n"}Linux{"\n"}
+            <b>base ~ #</b> echo hello{"\n"}hello{"\n"}
+            <b>base ~ #</b> <i />
+          </pre>
         </div>
       </section>
 
