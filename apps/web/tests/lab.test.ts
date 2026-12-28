@@ -131,12 +131,22 @@ describe.skipIf(built)("the built /lab", () => {
     );
     expect(loaded.length).toBeGreaterThan(3);
     expect(loaded.filter((u) => u.startsWith("/lab-vm") || u.startsWith("http:"))).toEqual([]);
-    const js = loaded
-      .filter((u) => u.startsWith("/_next/") && u.endsWith(".js"))
-      .map((u) => read(`out${decodeURIComponent(u)}`))
-      .join("");
-    // Names that only the terminal view and the practice shell contain.
-    expect(js).not.toMatch(/xterm-helper-textarea|BASH_VERSINFO/);
+    const chunks = readdirSync(path.join(out, "_next/static/chunks"), {
+      recursive: true,
+      encoding: "utf8",
+    }).filter((f) => f.endsWith(".js"));
+    // A string only the terminal view has, and one only the practice shell has.
+    for (const marker of ["xterm-helper-textarea", "BASH_VERSION"]) {
+      const holding = chunks.filter((f) => read(`out/_next/static/chunks/${f}`).includes(marker));
+      expect(holding.length, `${marker} is in no chunk, so this check proves nothing`).toBe(1);
+      expect(loaded).not.toContain(`/_next/static/chunks/${holding[0]}`);
+    }
+  });
+  it("ships notices for the code inside the practice shell", () => {
+    const text = readFileSync(path.join(vm, "practice-shell-third-party.txt"), "utf8");
+    for (const name of ["re2js", "file-type", "ieee754", "diff", "sprintf-js", "turndown"]) {
+      expect(text).toMatch(new RegExp(`^${name} \\d`, "m"));
+    }
   });
   it("ships the licence texts it links to", () => {
     for (const t of lab.texts) expect(existsSync(path.join(vm, t.file)), t.file).toBe(true);

@@ -415,14 +415,16 @@ export const lab = {
     facts: ["lab-download"],
   },
   keys: {
-    text: "Tab completes a name. Press Shift and Tab to leave the terminal.",
+    text: "Tab completes a name. Press Shift and Tab to leave the terminal. To go past it, use the link Skip past the terminal.",
     facts: ["lab-keys"],
   },
   noSupport: {
-    text: "This browser lacks a WebAssembly feature called JSPI. Try a current desktop browser, or use the practice shell.",
-    facts: ["lab-jspi"],
+    text: "This browser lacks a WebAssembly feature called JSPI. We tested Linux in Chrome on a Mac. You can use the practice shell here.",
+    facts: ["lab-jspi", "lab-tested"],
   },
   cannot: { text: "The Linux machine could not start.", facts: ["lab-jspi"] },
+  cannotPractice: { text: "The practice shell could not start.", facts: ["lab-practice"] },
+  skip: "Skip past the terminal",
   practiceHello: {
     text: "Practice shell. This is not Linux. It is a small imitation written in JavaScript.",
     facts: ["lab-practice"],
@@ -493,6 +495,7 @@ export const lab = {
     { label: "Third party notices", file: "unkernel-third-party.txt" },
     { label: "xterm.js MIT licence", file: "xterm-MIT.txt" },
     { label: "just-bash Apache licence", file: "just-bash-Apache-2.0.txt" },
+    { label: "Practice shell third party notices", file: "practice-shell-third-party.txt" },
   ],
 } as const;
 

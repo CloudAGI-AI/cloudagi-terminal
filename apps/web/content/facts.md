@@ -157,7 +157,9 @@ Quotes from product sites were taken on 21 December 2026; follow the source link
   Source: test
 - **lab-tools**: The machine is unkernel's base shell with BusyBox 1.37.0 tools. It has no package manager and no Python.
   Source: test
-- **lab-keys**: In the terminal, Tab completes a name and Shift and Tab moves focus out.
+- **lab-keys**: In the terminal, Tab completes a name and Shift and Tab moves focus out. A link before the terminal moves focus past it.
+  Source: test
+- **lab-tested**: The Linux machine was tested in Chrome on a Mac.
   Source: test
 - **lab-jspi**: The machine needs WebAssembly JSPI in the browser.
   Source: https://github.com/pithings/unkernel
