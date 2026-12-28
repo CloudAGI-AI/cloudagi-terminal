@@ -23,7 +23,7 @@ app.get("/", (c) => {
 // ── Health ────────────────────────────────────────────────────────────────────
 const SERVER_START = Date.now();
 const PKG_VERSION = "0.0.0";
-const BUILD_SHA = process.env["BUILD_SHA"] ?? "dev";
+const BUILD_SHA = process.env.BUILD_SHA ?? "dev";
 
 app.get("/health", (c) => {
   return c.json({

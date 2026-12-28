@@ -84,7 +84,7 @@ const RULES: readonly Rule[] = [
     id: "obfuscation",
     severity: "medium",
     // Zero-width space, zero-width non-joiner, zero-width joiner, soft hyphen, BOM
-    pattern: /[​‌‍­﻿⁠᠎]/g,
+    pattern: /\u200B|\u200C|\u200D|\u00AD|\uFEFF|\u2060|\u180E/g,
   },
 
   // Rule 8 — nested-instruction (triple-backtick blocks with model-addressed instructions)
@@ -172,8 +172,7 @@ export function scanInjectionFlags(prompt: string): InjectionFlag[] {
     // Reset lastIndex for global regexes before each scan
     rule.pattern.lastIndex = 0;
 
-    let match: RegExpExecArray | null;
-    while ((match = rule.pattern.exec(prompt)) !== null) {
+    for (let match = rule.pattern.exec(prompt); match !== null; match = rule.pattern.exec(prompt)) {
       const start = match.index;
       const matched = match[0];
       const end = start + matched.length;

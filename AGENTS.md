@@ -1,13 +1,17 @@
-# AGENTS.md — CloudAGI Monorepo Agent Guide
+# AGENTS.md: guide for coding agents
 
 This file is read by Claude, Codex, and other AI coding agents operating in this repository.
 
 ## Monorepo Layout
 
+The website in `apps/web` is the live product: a merge to `main` publishes it. Read `apps/web/README.md` before
+changing its words. Everything else here (`apps/server`, `apps/agent-sdk`, `packages`, `contracts`, `supabase`, `tests`,
+and SPEC, ARCHITECTURE and ROADMAP in `docs`) is the marketplace we stopped building in May 2026. Do not extend it unless asked.
+
 ```
-cloudagi-terminal/
+cloudagi-website/
   apps/
-    web/          Next.js 15 buyer-facing terminal UI
+    web/          cloudagi.ai, the live website (Next.js static export)
     server/       Hono API server (HTTP 402, sessions, receipts)
     agent-sdk/    Provider-side adapter library (ESM)
   packages/
@@ -24,7 +28,7 @@ cloudagi-terminal/
 - `main` is protected. Never push directly to `main`.
 - All changes require a pull request with at least one review before merging.
 - Branch naming: `feat/<slug>`, `fix/<slug>`, `chore/<slug>`, `docs/<slug>`.
-- The active sprint branch is `overnight-sprint`.
+- Before a push, `verify/gate.json` lists the checks that must pass.
 
 ## Running Tests Locally
 
@@ -32,7 +36,7 @@ cloudagi-terminal/
 # Install deps
 bun install
 
-# Typecheck all workspaces
+# Typecheck the website and the server
 bun run typecheck
 
 # Lint
@@ -44,14 +48,6 @@ bun run test
 # Full smoke check (typecheck + lint + tests)
 bash scripts/smoke.sh
 ```
-
-## Workspace Ownership
-
-Each workspace is independently owned during parallel sprints:
-- `apps/*` — application-layer workers only.
-- `packages/*` — shared library workers only.
-- `contracts/*` — Anchor/Solana workers only.
-- Root config files (`biome.json`, `vitest.config.ts`, CI workflows) — Wave 1 worker only.
 
 ## Commit Convention
 

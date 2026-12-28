@@ -34,10 +34,7 @@ function bufferToHex(buffer: ArrayBuffer): string {
  * all modern browsers.
  */
 async function sha256Hex(data: Uint8Array): Promise<string> {
-  const buffer = await globalThis.crypto.subtle.digest(
-    "SHA-256",
-    data as BufferSource,
-  );
+  const buffer = await globalThis.crypto.subtle.digest("SHA-256", data as BufferSource);
   return bufferToHex(buffer);
 }
 

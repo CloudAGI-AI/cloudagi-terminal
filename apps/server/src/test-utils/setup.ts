@@ -4,4 +4,4 @@
  */
 
 // Ensure test environment never tries to bind a real port
-process.env["NODE_ENV"] = "test";
+process.env.NODE_ENV = "test";

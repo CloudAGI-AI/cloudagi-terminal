@@ -36,7 +36,7 @@ import type { Context, MiddlewareHandler, Next } from "hono";
  * DEV DEFAULT: fixed dev-only string — set AUTH_SECRET env var in production.
  */
 const AUTH_SECRET =
-  (process.env["AUTH_SECRET"] as string | undefined) ?? "cloudagi-dev-secret-change-in-production";
+  (process.env.AUTH_SECRET as string | undefined) ?? "cloudagi-dev-secret-change-in-production";
 
 /** How long a session token is valid (8 hours). */
 const SESSION_TTL_MS = 8 * 60 * 60 * 1_000;

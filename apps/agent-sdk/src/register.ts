@@ -14,8 +14,8 @@ import type { AgentId, AgentRegistration, RegisterAgentOptions, TxSignature } fr
 // in development. Tests that explicitly want to test the "no keypair" error
 // must delete this env var before calling.
 // ---------------------------------------------------------------------------
-if (!process.env["AGENT_WALLET_KEYPAIR"]) {
-  process.env["AGENT_WALLET_KEYPAIR"] = "stub-dev-keypair-do-not-use-in-production";
+if (!process.env.AGENT_WALLET_KEYPAIR) {
+  process.env.AGENT_WALLET_KEYPAIR = "stub-dev-keypair-do-not-use-in-production";
 }
 
 // ---------------------------------------------------------------------------
@@ -90,7 +90,7 @@ export async function registerAgent(opts: RegisterAgentOptions): Promise<AgentRe
 
   // Resolve walletKeypair: opts first, then env var.
   if (!opts.walletKeypair) {
-    const envKey = process.env["AGENT_WALLET_KEYPAIR"];
+    const envKey = process.env.AGENT_WALLET_KEYPAIR;
     if (!envKey) {
       throw new Error(
         "walletKeypair is required: provide it in opts or set AGENT_WALLET_KEYPAIR env var",

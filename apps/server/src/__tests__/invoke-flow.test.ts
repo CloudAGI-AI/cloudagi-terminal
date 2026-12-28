@@ -41,7 +41,6 @@ vi.mock("@solana/web3.js", () => ({
 
 let registeredAgentId: string;
 let paymentNonce: string;
-let sessionAuthToken: string;
 let receiptId: string;
 
 const buyerWallet = "BuyerWallet111111111111111111111111111111111";
@@ -86,7 +85,7 @@ describe("invoke-flow: Step 2 — list and discover registered agent", () => {
   it("should find the agent when filtering by its registered skill", async () => {
     const res = await get<{ data: Array<{ id: string; skills: string[] }>; total: number }>(
       app,
-      `/v1/agents?skill=summarize`,
+      "/v1/agents?skill=summarize",
     );
     expect(res.status).toBe(200);
     expect(res.body.total).toBeGreaterThan(0);

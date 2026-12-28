@@ -151,8 +151,8 @@ describe("registerAgent — walletKeypair requirement (RED)", () => {
   it("rejects when walletKeypair is omitted and AGENT_WALLET_KEYPAIR env is unset", async () => {
     // RED: current stub accepts missing keypair; real impl must reject it
     // unless the env var is present. This test expects rejection.
-    const originalEnv = process.env["AGENT_WALLET_KEYPAIR"];
-    delete process.env["AGENT_WALLET_KEYPAIR"];
+    const originalEnv = process.env.AGENT_WALLET_KEYPAIR;
+    Reflect.deleteProperty(process.env, "AGENT_WALLET_KEYPAIR");
 
     try {
       await expect(
@@ -166,7 +166,7 @@ describe("registerAgent — walletKeypair requirement (RED)", () => {
       ).rejects.toThrow();
     } finally {
       if (originalEnv !== undefined) {
-        process.env["AGENT_WALLET_KEYPAIR"] = originalEnv;
+        process.env.AGENT_WALLET_KEYPAIR = originalEnv;
       }
     }
   });

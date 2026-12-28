@@ -1,8 +1,8 @@
 {
-  "name": "cloudagi-terminal",
+  "name": "cloudagi-website",
   "private": true,
   "version": "0.0.0",
-  "description": "CloudAGI. Cloud Agentic Infrastructure monorepo.",
+  "description": "The cloudagi.ai website, and the agent marketplace that came before it.",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -35,6 +35,6 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/CloudAGI-AI/cloudagi-terminal.git"
+    "url": "https://github.com/CloudAGI-AI/cloudagi-website.git"
   }
 }

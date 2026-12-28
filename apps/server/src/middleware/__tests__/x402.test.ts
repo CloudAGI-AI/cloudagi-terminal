@@ -12,7 +12,7 @@ import { post } from "../../test-utils/fetch-helper.js";
 import { mockPaymentAuthHeader, replayedNonce } from "../../test-utils/fixtures.js";
 
 // Helper: build a minimal Hono app with x402 middleware on a test route
-function buildX402App(opts: { requirePayment?: boolean } = {}) {
+function buildX402App(_opts: { requirePayment?: boolean } = {}) {
   const app = new Hono();
   app.use("/protected/*", x402Middleware);
   app.post("/protected/resource", (c) => c.json({ ok: true }, 200));

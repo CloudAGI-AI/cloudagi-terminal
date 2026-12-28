@@ -144,7 +144,7 @@ describe("AgentSchema", () => {
     const result = AgentSchema.safeParse({ ...validAgent, unknownField: "xyz" });
     expect(result.success).toBe(true);
     if (result.success) {
-      expect((result.data as Record<string, unknown>)["unknownField"]).toBeUndefined();
+      expect((result.data as Record<string, unknown>).unknownField).toBeUndefined();
     }
   });
 });
