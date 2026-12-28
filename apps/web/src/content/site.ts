@@ -7,172 +7,200 @@ export type Claim = { readonly text: string; readonly facts: readonly string[] }
 
 const c = (text: string, ...facts: string[]): Claim => ({ text, facts });
 
-export type Step = { name: string; who: string; person: boolean; what: Claim };
 export type LinkOut = { label: string; href: string };
 
 export const site = {
   name: "CloudAGI",
-  title: c("CloudAGI: AI work, priced per finished unit", "model-pricing"),
+  title: c("CloudAGI: AI does the work. You make the call.", "company-what", "how-split"),
   url: "https://cloudagi.ai",
   description: c(
-    "CloudAGI is an AI consulting and services company based in India. Agents plan, build, review and verify the work; people decide; you pay per finished unit of work.",
+    "CloudAGI is a one-person, AI-native agency in Hyderabad, India. We find the problem, build the AI that fixes it and help you take it to market.",
     "company-what",
-    "how-split",
-    "model-pricing",
+    "company-legal",
+    "company-method",
   ),
-  footer: c("CloudAGI is an AI consulting and services company based in India.", "company-what"),
+  footer: c("CloudAGI Technologies Private Limited, Hyderabad, India", "company-legal"),
+  channels: c(
+    "YouTube, Instagram, X, LinkedIn, Reddit and Discord are coming. None is open yet.",
+    "company-channels",
+  ),
 };
 
+export const reach = {
+  email: "cloudagi.ai@gmail.com",
+  phone: c("+1 878 228 0111", "company-whatsapp"),
+};
+
+/** WhatsApp link with the first message already written. */
+export const whatsapp = (message: string): string =>
+  `https://wa.me/18782280111?text=${encodeURIComponent(message)}`;
+
+export type Job = { says: string; fix: Claim; ask: string; proof?: LinkOut };
+
 export const home = {
-  title: c("We do the AI work. You pay for each finished unit of it.", "model-yc", "model-pricing"),
-  lead: [
-    c("CloudAGI is an AI consulting and services company based in India.", "company-what"),
-    c("We don’t sell you a tool for the work; we do the work.", "model-yc"),
-    c(
-      "Agents plan, build, review and verify it, people make the calls, and you pay per finished unit of work, not for seats or hours.",
-      "how-split",
-      "model-outcomes",
-      "model-pricing",
-    ),
-  ],
-  lineIntro: c(
-    "This is the line our work goes down. Agents plan, build, review and verify; a person decides where judgment is needed, and we say where.",
-    "how-split",
-    "model-loop",
+  title: ["AI does the work.", "You make the call."],
+  lead: c(
+    "CloudAGI is a one-person AI agency. Tell us what slows your business down. We find the problem, build the fix and help you launch it.",
+    "company-what",
+    "company-method",
   ),
+  boardNote: c(
+    "AquaLekka, our farm accounts app, works this way: nothing is saved until someone checks it and taps Save.",
+    "aq-save",
+  ),
+  jobs: [
+    {
+      says: "Customers wait too long for a reply.",
+      fix: c(
+        "An assistant that answers the common questions on WhatsApp or your website, and passes the hard ones to you.",
+        "company-tools",
+      ),
+      ask: "Hi CloudAGI, our customers wait too long for a reply. Can you help?",
+    },
+    {
+      says: "We type in bills by hand.",
+      fix: c(
+        "Tell it what was bought or paid, and it prepares the entry. Nothing is saved until a person checks it.",
+        "aq-save",
+      ),
+      ask: "Hi CloudAGI, we type in bills by hand. Can you help?",
+      proof: { label: "See it in AquaLekka", href: "/work#aqualekka" },
+    },
+    {
+      says: "My team won’t learn another app.",
+      fix: c("Then let them talk to it, in Telugu, Hindi or English.", "aq-what"),
+      ask: "Hi CloudAGI, my team won't learn another app. Can you help?",
+      proof: { label: "How we tested Telugu speech", href: "/notes/telugu-asr" },
+    },
+    {
+      says: "Every report takes someone’s whole day.",
+      fix: c(
+        "The numbers you ask for again and again, collected for you and ready to read.",
+        "company-tools",
+      ),
+      ask: "Hi CloudAGI, our reports take too long to make. Can you help?",
+    },
+    {
+      says: "We don’t know which AI tool to buy.",
+      fix: c(
+        "We help find the best tool for the job, and build only what is missing. Some good ones are free.",
+        "company-tools",
+        "resources-how",
+      ),
+      ask: "Hi CloudAGI, we don't know which AI tool to buy. Can you help?",
+      proof: { label: "Browse free tools", href: "/resources" },
+    },
+    {
+      says: "I have an idea, but no tech team.",
+      fix: c("We take it from the problem to a working product, then to market.", "company-method"),
+      ask: "Hi CloudAGI, I have a product idea but no tech team. Can you help?",
+      proof: { label: "See what we have built", href: "/work" },
+    },
+  ] satisfies Job[],
   steps: [
     {
-      name: "Plan",
-      who: "Lead agent",
-      person: false,
+      name: "Find the problem",
       what: c(
-        "Splits the work and fixes how it will be judged before anything is built: a test, a benchmark, a held-out set or another model’s review, never the author’s own opinion.",
+        "You show us the job. We agree what a good result looks like, and how to test it, before building anything.",
+        "company-method",
         "how-judge",
-        "how-ladder",
       ),
     },
     {
-      name: "Build",
-      who: "Agents",
-      person: false,
+      name: "Build the fix",
       what: c(
-        "Cheaper models do the reading and routine work; hard problems go to a stronger model.",
-        "how-ladder",
-      ),
-    },
-    {
-      name: "Review",
-      who: "A model from another vendor",
-      person: false,
-      what: c(
-        "Reviews the change before it is merged. In December 2026 this review found security bugs that two reviews by the building model had missed.",
+        "We choose the right tools and make what is missing. AI agents do the building, and a model from another company checks their work.",
+        "company-tools",
+        "how-split",
         "how-review",
-        "how-review-proof",
       ),
     },
     {
-      name: "Verify",
-      who: "An automatic gate",
-      person: false,
+      name: "Take it to market",
       what: c(
-        "Checks the exact commit in a clean copy and blocks it if it carries a secret. Changes to money, payments, stock or permissions also need a written rule that checks them.",
-        "how-gate",
-        "how-money",
-      ),
-    },
-    {
-      name: "Decide",
-      who: "A person",
-      person: true,
-      what: c(
-        "Says yes before a payment, a production release or an app store submission, and before anything is deleted.",
-        "how-person",
-      ),
-    },
-  ] satisfies Step[],
-  lineSite: c(
-    "This site was built by agents, and it reaches production only after a person says yes to the preview.",
-    "how-site",
-  ),
-  terms: [
-    c(
-      "One price per finished unit of work, not per seat or per hour.",
-      "model-pricing",
-      "model-outcomes",
-    ),
-    c(
-      "Variance, throughput and cycle time are what we sell; consistent output matters more than speed. We publish our error rates and limits.",
-      "model-variance",
-      "model-publish",
-    ),
-    c("We start with small, capped pilots, and run few at a time.", "model-pilots", "model-few"),
-  ],
-  pilot: [
-    c(
-      "Before work starts, we fix how a finished unit will be judged: a test, a benchmark, a held-out set or another model’s review.",
-      "how-judge",
-    ),
-    c("We start with a small, capped pilot.", "model-pilots"),
-    c("We report the number reached against the target, also when it falls short.", "how-judge"),
-  ],
-  proofIntro: c(
-    "We test agent claims on our own desk, publish the exact numbers, and show what broke along the way.",
-    "notes-intro",
-    "model-publish",
-  ),
-  proof: [
-    {
-      href: "/notes/harness-adapters",
-      title: "Harness adapters, tested on our own desk",
-      figure: c("27/28 vs 26/28 passed", "n01-figures"),
-      summary: c(
-        "We tested a published 14 MB LoRA harness adapter on a local 4-bit 35B model across 14 of our own task templates: close pass rates and about 16% fewer output tokens, not yet statistically certain.",
-        "n01-summary",
-      ),
-    },
-    {
-      href: "/notes/agent-ladder",
-      title: "A ladder for agent work: cheap model first, proof before promotion",
-      figure: c("51 s / 228 tokens first live fix", "n02-figures"),
-      summary: c(
-        "Route each task to a free local model first, let a sandboxed check decide, and escalate only failures. Two independent model reviews broke our first two versions.",
-        "n02-summary",
-      ),
-    },
-    {
-      href: "/notes/telugu-asr",
-      title: "Telugu speech recognition: what open models can do today, measured",
-      figure: c("18.2% WER / 12.3% lexical", "n03-figures"),
-      summary: c(
-        "Six open speech models tested on 200 FLEURS Telugu clips and 60 synthetic farm sentences. A phone-sized 120M model leads at 18.2% WER (12.3% lexical), while Whisper-Vaani leads on farm amounts.",
-        "n03-summary",
+        "We help you get it into the hands of your customers or your team. That part is business, not code.",
+        "company-method",
       ),
     },
   ],
   built: [
     {
       name: "AquaLekka",
+      href: "https://aqualekka.com",
       line: c(
-        "Farm accounts for shrimp and fish farmers, kept by speaking Telugu, Hindi or English.",
+        "Farm accounts for shrimp and fish farmers in India, kept by speaking Telugu, Hindi or English.",
         "aq-what",
       ),
+      status: c("Free during the pilot", "aq-status"),
     },
     {
       name: "nl2shell",
-      line: c("Plain English to shell commands, with a 400MB model that runs locally.", "nl-what"),
+      href: "https://nl2shell.com",
+      line: c(
+        "Say what you want in plain English and get the computer command. The AI model runs on your own machine.",
+        "nl-what",
+      ),
+      status: c("Open source", "nl-open"),
     },
     {
       name: "LeSearch Mesh",
+      href: "https://lesearch.ai",
       line: c(
-        "When a coding agent stops to ask, your watch buzzes and you tap the answer.",
+        "When an AI coding agent stops to ask, your watch buzzes and you tap the answer. Made by LeSearch AI, a separate US company.",
         "ls-what",
+        "ls-company",
+      ),
+      status: c("Free beta", "ls-status"),
+    },
+  ],
+  notes: [
+    {
+      href: "/notes/telugu-asr",
+      title: "Which AI understands spoken Telugu best?",
+      summary: c(
+        "Six open speech models, tested on recorded speech and made-up farm sentences.",
+        "n03-summary",
+      ),
+    },
+    {
+      href: "/notes/agent-ladder",
+      title: "Try the free AI first. Pay only when it fails.",
+      summary: c("How we route work, and how two reviews broke our first versions.", "n02-summary"),
+    },
+    {
+      href: "/notes/harness-adapters",
+      title: "Can a tiny add-on make a local AI work better?",
+      summary: c(
+        "We tried a published one on our own tasks. Promising, not proven.",
+        "n01-summary",
       ),
     },
   ],
-  join: c(
-    "Students and builders write to us wanting to work on multi-agent orchestration, LeSearch AI and shrimp farm tech.",
-    "students-topics",
-  ),
+  faq: [
+    {
+      q: "Is it really one person?",
+      a: c(
+        "Yes. One founder, with AI agents doing the planning, building and checking. You deal with the founder.",
+        "company-today",
+        "how-split",
+      ),
+    },
+    {
+      q: "Is my business too small, or too big?",
+      a: c("We work with small, medium and enterprise business owners.", "company-what"),
+    },
+    {
+      q: "What does it cost?",
+      a: c("There is no price list yet. Tell us about the job first.", "company-offers"),
+    },
+    {
+      q: "Can the AI do something without asking?",
+      a: c(
+        "Not the things that matter most. In our own work, a person says yes before a payment, a release or a delete.",
+        "how-person",
+      ),
+    },
+  ],
 };
 
 export type Product = {
@@ -191,7 +219,7 @@ export const work = {
     "notes-intro",
     "model-publish",
   ),
-  intro: c("Work done through CloudAGI today.", "work-list"),
+  intro: c("Three products, each started from a real problem.", "work-list", "company-method"),
   products: [
     {
       name: "AquaLekka",
@@ -338,7 +366,7 @@ export const join = {
     },
   ] satisfies Track[],
   community: c(
-    "A Discord community run by agents and people is planned. It is not open yet.",
+    "A Discord community is planned. It is not open yet. Message us and we will tell you when it opens.",
     "discord-plan",
   ),
 };
@@ -354,10 +382,10 @@ export const meta = {
     "students-topics",
     "ls-company",
   ),
-  contact: c("Start a small, capped pilot with CloudAGI.", "model-pilots"),
+  contact: c("Message CloudAGI on WhatsApp or by email.", "company-whatsapp", "company-contact"),
 };
 
 export const contact = {
-  based: c("CloudAGI is based in India.", "company-what"),
-  pilot: c("We start with small, capped pilots.", "model-pilots"),
+  lead: c("Send one message. You reach the founder.", "company-today"),
+  company: c("CloudAGI Technologies Private Limited, Hyderabad, India.", "company-legal"),
 };

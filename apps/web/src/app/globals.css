@@ -17,26 +17,7 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --measure: 66ch;
   --page: 1120px;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a0a0a;
-    --surface: #121212;
-    --surface-2: #181b19;
-    --border: #262a28;
-    --text: #e8e8e8;
-    --muted: #a2a8a5;
-    --accent: #00d184;
-    --accent-soft: #09261b;
-    --on-accent: #03140d;
-    --warn: #fbbf24;
-    --warn-soft: #2c1f07;
-    --danger: #f87171;
-    --danger-soft: #2e1111;
-    --todo: #fbbf24;
-  }
+  color-scheme: light;
 }
 
 *,

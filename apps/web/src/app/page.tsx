@@ -1,109 +1,169 @@
-import { say } from "@/components/say";
-import { Todo } from "@/components/todo";
-import { home } from "@/content/site";
+import { Board } from "@/components/board";
+import { home, reach, whatsapp } from "@/content/site";
+import { homePage } from "@/lib/about";
+import { tools } from "@/lib/tools";
 import Link from "next/link";
 
+const PICKS = ["n8n", "Paperless-ngx", "Chatwoot", "Metabase"];
+
 export default function Home() {
+  const picks = tools.filter((t) => PICKS.includes(t.name));
   return (
-    <div className="page">
-      <section className="hero">
-        <h1>{home.title.text}</h1>
-        <p className="lead">{say(...home.lead)}</p>
-        <div className="actions">
-          <Link className="btn" href="/contact">
-            Start with a small pilot
-          </Link>
-          <Link className="btn btn-quiet" href="/work">
-            See what we have built
-          </Link>
+    <>
+      <section className="top">
+        <div className="wrap">
+          <h1>
+            {home.title.map((t) => (
+              <span key={t}>{t} </span>
+            ))}
+          </h1>
+          <p>{home.lead.text}</p>
+          <div className="go">
+            <a
+              className="btn"
+              href={whatsapp("Hi CloudAGI, here is what slows my business down: ")}
+            >
+              Tell us on WhatsApp
+            </a>
+            <Link className="btn btn-quiet" href="/work">
+              See our work
+            </Link>
+          </div>
         </div>
       </section>
+      <Board />
 
-      <section className="block" aria-labelledby="line">
-        <h2 id="line">How one unit of work gets done</h2>
-        <p className="prose">{home.lineIntro.text}</p>
-        <ol className="line">
-          {home.steps.map((s) => (
-            <li key={s.name} className={s.person ? "step step-person" : "step"}>
-              <h3>{s.name}</h3>
-              <p className="who">{s.who}</p>
-              <p>{s.what.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="aside">{home.lineSite.text}</p>
-      </section>
-
-      <section className="block two" aria-label="Pricing and pilots">
-        <div>
-          <h2>What you pay for</h2>
-          <ul className="terms">
-            {home.terms.map((t) => (
-              <li key={t.text}>{t.text}</li>
+      <section className="sec" id="help" aria-labelledby="help-h">
+        <div className="wrap">
+          <h2 id="help-h">What slows you down?</h2>
+          <p className="intro">
+            Pick the one that sounds like your week. It opens WhatsApp with the message already
+            written.
+          </p>
+          <ul className="jobs">
+            {home.jobs.map((j) => (
+              <li key={j.says}>
+                <h3>“{j.says}”</h3>
+                <div>
+                  <p>{j.fix.text}</p>
+                  <p className="job-links">
+                    <a href={whatsapp(j.ask)}>
+                      Ask about this<span className="sr"> on WhatsApp: {j.says}</span>
+                    </a>
+                    {"proof" in j && j.proof ? (
+                      <Link href={j.proof.href}>{j.proof.label}</Link>
+                    ) : null}
+                  </p>
+                </div>
+              </li>
             ))}
           </ul>
-          <p>
-            <Todo>the outcomes for sale now, and the unit price of each</Todo>
-          </p>
         </div>
-        <div>
-          <h2>How a pilot works</h2>
-          <ol className="steps">
-            {home.pilot.map((t) => (
-              <li key={t.text}>{t.text}</li>
+      </section>
+
+      <section className="sec light" aria-labelledby="how-h">
+        <div className="wrap">
+          <h2 id="how-h">Business first. Then the AI.</h2>
+          <ol className="three">
+            {home.steps.map((s) => (
+              <li key={s.name}>
+                <h3>{s.name}</h3>
+                <p>{s.what.text}</p>
+              </li>
             ))}
           </ol>
-          <p>
-            <Todo>the pilot cap (rupees and weeks) and how many pilots run at once</Todo>
-          </p>
-          <p>
-            <Link className="btn" href="/contact">
-              Start with a small pilot
-            </Link>
-          </p>
         </div>
       </section>
 
-      <section className="block" aria-labelledby="proof">
-        <h2 id="proof">Numbers we have published</h2>
-        <p className="prose">{home.proofIntro.text}</p>
-        <ul className="figures">
-          {home.proof.map((p) => (
-            <li key={p.href}>
-              <p className="figure">{p.figure.text}</p>
+      <section className="sec lines" aria-labelledby="built-h">
+        <div className="wrap">
+          <h2 id="built-h">We build our own, too</h2>
+          {home.built.map((b, i) => (
+            <div key={b.name} className={`ln ln-${i}`}>
               <h3>
-                <Link href={p.href}>{p.title}</Link>
+                <a href={b.href}>{b.name}</a>
               </h3>
-              <p>{p.summary.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="block" aria-labelledby="built">
-        <h2 id="built">What we have built</h2>
-        <ul className="built">
-          {home.built.map((b) => (
-            <li key={b.name}>
-              <h3>{b.name}</h3>
               <p>{b.line.text}</p>
-            </li>
+              <p className="state">{b.status.text}</p>
+            </div>
           ))}
-        </ul>
-        <p>
-          <Link href="/work">All three, with links and status</Link>
-        </p>
+          <p className="after">{home.boardNote.text}</p>
+        </div>
       </section>
 
-      <section className="block band" aria-labelledby="students">
-        <h2 id="students">Students and builders</h2>
-        <p className="prose">{home.join.text}</p>
-        <p>
-          <Link className="btn btn-quiet" href="/join">
-            See what you would work on
-          </Link>
-        </p>
+      <section className="sec dark" aria-labelledby="free-h">
+        <div className="wrap split">
+          <div>
+            <h2 id="free-h">Free tools worth knowing</h2>
+            <p className="intro">
+              You may not need us at all. These open projects already do a lot of everyday work.
+            </p>
+            <Link className="btn" href="/resources">
+              See the full list
+            </Link>
+          </div>
+          <ul className="picks">
+            {picks.map((t) => (
+              <li key={t.repo}>
+                <a href={`https://github.com/${t.repo}`}>{t.name}</a>
+                <span>{t.what}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
-    </div>
+
+      <section className="sec light" aria-labelledby="notes-h">
+        <div className="wrap">
+          <h2 id="notes-h">We test things, then write it down</h2>
+          <ul className="three reads">
+            {home.notes.map((n) => (
+              <li key={n.href}>
+                <h3>
+                  <Link href={n.href}>{n.title}</Link>
+                </h3>
+                <p>{n.summary.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="faq-h">
+        <div className="wrap split">
+          <h2 id="faq-h">Fair questions</h2>
+          <div className="faq">
+            {home.faq.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a.text}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec ask" aria-labelledby="ask-h">
+        <div className="wrap">
+          <h2 id="ask-h">Tell us one thing that slows you down</h2>
+          <div className="go">
+            <a
+              className="btn"
+              href={whatsapp("Hi CloudAGI, here is what slows my business down: ")}
+            >
+              WhatsApp {reach.phone.text}
+            </a>
+            <a className="btn btn-quiet" href={`mailto:${reach.email}`}>
+              {reach.email}
+            </a>
+          </div>
+        </div>
+      </section>
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: our own fixed page facts
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePage) }}
+      />
+    </>
   );
 }

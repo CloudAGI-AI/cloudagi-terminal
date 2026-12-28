@@ -41,6 +41,23 @@ export function plain(html: string): string {
     .trim();
 }
 
+/** The site has one light look, so drop the notes' dark-mode blocks. */
+export function lightOnly(css: string): string {
+  let out = css;
+  for (;;) {
+    const start = out.search(/@media[^{]*prefers-color-scheme:\s*dark[^{]*\{/);
+    if (start < 0) return out;
+    let depth = 0;
+    let end = out.indexOf("{", start);
+    do {
+      if (out[end] === "{") depth++;
+      if (out[end] === "}") depth--;
+      end++;
+    } while (depth > 0 && end < out.length);
+    out = out.slice(0, start) + out.slice(end);
+  }
+}
+
 /** Read one published note and return its main content, scoped CSS and metadata. */
 export function readNote(file: string): NotePage {
   const html = readFileSync(path.join(NOTES_DIR, file), "utf8");
@@ -48,7 +65,7 @@ export function readNote(file: string): NotePage {
     /\s+—\s+CloudAGI$/,
     "",
   );
-  const css = pick(html, /<style>([\s\S]*?)<\/style>/, "style", file);
+  const css = lightOnly(pick(html, /<style>([\s\S]*?)<\/style>/, "style", file));
   const body = pick(html, /<main>([\s\S]*?)<\/main>/, "main", file).replace(
     /href="([^"]+)"/g,
     (all, href: string) => (LINKS[href] ? `href="${LINKS[href]}"` : all),

@@ -1,38 +1,49 @@
-import { Todo } from "@/components/todo";
-import { site } from "@/content/site";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
+import { Mark } from "@/components/mark";
+import { site, whatsapp } from "@/content/site";
+import { company } from "@/lib/about";
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./brand.css";
+
+const display = localFont({
+  src: "./fonts/BigShoulders-Bold.ttf",
+  weight: "700",
+  variable: "--font-display",
+  fallback: ["Arial Narrow", "sans-serif"],
+});
+const body = localFont({
+  src: [
+    { path: "./fonts/InstrumentSans-Regular.ttf", weight: "400" },
+    { path: "./fonts/InstrumentSans-Bold.ttf", weight: "700" },
+  ],
+  variable: "--font-body",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title.text, template: "%s | CloudAGI" },
   description: site.description.text,
+  alternates: { canonical: "/" },
   openGraph: { siteName: "CloudAGI", type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f9f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
-};
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#c5d6c8" };
 
 const nav = [
+  { href: "/#help", label: "What we do" },
   { href: "/work", label: "Work" },
+  { href: "/resources", label: "Free tools" },
   { href: "/notes", label: "Notes" },
-  { href: "/join", label: "Work with us" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const hello = whatsapp("Hi CloudAGI, I'd like to talk about my business.");
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip" href="#main">
           Skip to content
@@ -40,10 +51,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <header className="site-header">
           <div className="bar">
             <Link href="/" className="wordmark">
-              <span className="mark" aria-hidden="true">
-                ◈
-              </span>
-              cloudagi
+              <Mark />
+              CloudAGI
             </Link>
             <nav aria-label="Main">
               <ul>
@@ -54,30 +63,39 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 ))}
               </ul>
             </nav>
+            <a className="btn btn-small" href={hello}>
+              Message us
+            </a>
           </div>
         </header>
         <main id="main">{children}</main>
         <footer className="site-footer">
           <div className="bar">
-            <p>
-              {site.footer.text} <Todo>legal name and city</Todo>
-            </p>
+            <div>
+              <p className="foot-name">{site.footer.text}</p>
+              <p>{site.channels.text}</p>
+            </div>
             <ul>
               <li>
-                <Link href="/facts">Facts behind this site</Link>
-              </li>
-              <li>
-                <Link href="/notes">Notes</Link>
+                <Link href="/contact">Contact</Link>
               </li>
               <li>
                 <Link href="/join">Work with us</Link>
               </li>
               <li>
-                <Link href="/contact">Contact</Link>
+                <Link href="/notes">Notes</Link>
+              </li>
+              <li>
+                <Link href="/facts">Facts behind this site</Link>
               </li>
             </ul>
           </div>
         </footer>
+        <script
+          type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: our own fixed company facts
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(company) }}
+        />
       </body>
     </html>
   );

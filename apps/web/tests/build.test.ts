@@ -37,7 +37,8 @@ describe.skipIf(!existsSync(app) && process.env.REQUIRE_BUILD !== "1")("built pa
   it.each(["index.html", "work.html", "join.html", "contact.html"])(
     "%s shows only numbers that appear in content/facts.md",
     (file) => {
-      const text = bodyText(readFileSync(path.join(app, file), "utf8"));
+      // "n8n" is a product name, not a number.
+      const text = bodyText(readFileSync(path.join(app, file), "utf8")).replaceAll("n8n", "");
       const stray = numbers(text).filter((n) => !factNumbers.has(n) && !LABELS.has(n));
       expect(stray).toEqual([]);
     },

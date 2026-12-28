@@ -1,5 +1,4 @@
-import { Todo } from "@/components/todo";
-import { join, meta } from "@/content/site";
+import { join, meta, reach, whatsapp } from "@/content/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -37,16 +36,21 @@ export default function Join() {
         <ol className="steps">
           <li>Pick a track and read its note or product site.</li>
           <li>
-            Send us what you would work on first and why.{" "}
-            <Todo>where applications go, and what to include</Todo>
+            Send us what you would work on first and why. Add one link to something you made, and
+            how you know it works.
           </li>
         </ol>
       </section>
       <section className="block band" aria-labelledby="community">
         <h2 id="community">Community</h2>
         <p className="prose">{join.community.text}</p>
-        <p>
-          <Todo>Discord invite link, once the server exists</Todo>
+        <p className="go">
+          <a className="btn" href={whatsapp("Hi CloudAGI, please tell me when the Discord opens.")}>
+            Tell me when it opens
+          </a>
+          <a className="btn btn-quiet" href={`mailto:${reach.email}`}>
+            {reach.email}
+          </a>
         </p>
       </section>
     </div>
